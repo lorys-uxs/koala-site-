@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Koala — Sites web pro par des étudiants du numérique."/>
+<title>Koala — Votre site web, codé par des étudiants</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--br:#A56B3C;--dbr:#7A4C2C;--ol:#807F10;--gr:#7DA408;--sg:#B9BA76;--bg:#0F0D09;--bg2:#161310;--bg3:#1C1912;--fg:#F5EFE0;--fg2:rgba(245,239,224,.72);--fg3:rgba(185,186,118,.55);--bdr:rgba(185,186,118,.12);--bdr2:rgba(125,164,8,.3);--sh:0 20px 60px rgba(0,0,0,.5);--r:20px;--r2:12px;--tr:all .3s cubic-bezier(.4,0,.2,1)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--dbr);border-radius:3px}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}button{cursor:pointer;font-family:'DM Sans',sans-serif}input,textarea,select{font-family:'DM Sans',sans-serif}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes leafFall{0%{transform:translateY(-40px) rotate(0deg);opacity:0}8%{opacity:.45}92%{opacity:.2}100%{transform:translateY(105vh) rotate(540deg) translateX(25px);opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(125,164,8,.4)}50%{box-shadow:0 0 0 8px rgba(125,164,8,0)}}
+@keyframes shimmer{0%{background-position:0% center}100%{background-position:200% center}}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-9px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-9px,14px)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+@keyframes urgent{0%,100%{background:rgba(220,50,50,.18)}50%{background:rgba(220,50,50,.38)}}
+@keyframes loadBar{from{width:0}to{width:100%}}
+@keyframes loaderOut{0%,80%{opacity:1}100%{opacity:0;pointer-events:none}}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:loaderOut .5s 2s ease forwards}
+.ld-logo{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--fg);letter-spacing:-.03em}.ld-logo span{color:var(--gr);font-style:italic}
+.ld-bar-w{width:180px;height:2px;background:var(--bdr);border-radius:2px;overflow:hidden}.ld-bar{height:100%;background:linear-gradient(90deg,var(--dbr),var(--gr));animation:loadBar 1.8s ease forwards}
+.ld-sub{font-size:11px;color:var(--fg3);letter-spacing:.1em;text-transform:uppercase}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%}
+.orb1{width:650px;height:650px;top:-20%;right:-14%;background:radial-gradient(circle,rgba(125,164,8,.07) 0%,transparent 70%);animation:drift1 18s ease-in-out infinite}
+.orb2{width:580px;height:580px;bottom:0;left:-17%;background:radial-gradient(circle,rgba(165,107,60,.07) 0%,transparent 70%);animation:drift2 22s ease-in-out infinite}
+.leaf-bg{position:fixed;pointer-events:none;z-index:0;animation:leafFall linear infinite}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:13px 36px;display:flex;align-items:center;gap:14px;background:rgba(15,13,9,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);transition:var(--tr)}
+nav.sc{padding:9px 36px;background:rgba(15,13,9,.97)}
+.n-logo{display:flex;align-items:center;gap:9px;cursor:pointer;flex-shrink:0;transition:var(--tr)}.n-logo:hover{opacity:.85}
+.n-logo-t{font-family:'Playfair Display',serif;font-weight:900;font-size:21px;color:var(--fg);letter-spacing:-.02em}
+.n-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.n-lnk{font-size:13px;font-weight:500;color:var(--sg);padding:7px 14px;border-radius:24px;border:1.5px solid transparent;cursor:pointer;transition:var(--tr);white-space:nowrap;user-select:none;letter-spacing:.02em}
+.n-lnk:hover,.n-lnk.act{color:var(--fg);border-color:var(--gr);background:rgba(125,164,8,.1)}
+.n-right{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.n-srch{position:relative}
+.n-srch input{background:rgba(255,255,255,.05);border:1.5px solid var(--bdr);border-radius:50px;padding:8px 13px 8px 32px;color:var(--fg);font-size:13px;width:155px;outline:none;transition:var(--tr)}
+.n-srch input::placeholder{color:var(--fg3)}
+.n-srch input:focus{border-color:var(--gr);background:rgba(125,164,8,.06);width:195px}
+.n-srch-i{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none}
+.srch-drop{position:absolute;top:calc(100% + 7px);left:0;min-width:270px;background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);box-shadow:var(--sh);z-index:600;display:none;animation:fadeIn .2s ease}
+.srch-drop.op{display:block}
+.s-res{display:flex;align-items:center;gap:9px;padding:9px 13px;cursor:pointer;transition:var(--tr);font-size:13px}.s-res:hover{background:rgba(125,164,8,.08)}
+.s-cat{padding:5px 13px;font-size:10px;letter-spacing:.1em;color:var(--fg3);text-transform:uppercase;border-top:1px solid var(--bdr)}
+.p-btn-w{position:relative}
+.p-btn{width:37px;height:37px;border-radius:50%;background:linear-gradient(135deg,var(--br),var(--dbr));border:2px solid rgba(185,186,118,.3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;animation:pulse 3s infinite;transition:var(--tr)}.p-btn:hover{transform:scale(1.07)}
+.p-drop{position:absolute;top:calc(100% + 9px);right:0;background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:7px;min-width:205px;box-shadow:var(--sh);z-index:600;display:none;animation:scaleIn .2s ease;transform-origin:top right}.p-drop.op{display:block}
+.dd{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;font-size:13px;color:var(--sg);cursor:pointer;transition:var(--tr)}.dd:hover{background:rgba(125,164,8,.1);color:var(--fg)}
+.dd.gn{color:var(--gr)}.dd.bn{color:var(--br)}.dd.rd{color:#e05555}
+.dd-div{height:1px;background:var(--bdr);margin:5px 0}
+#app{padding-top:64px;position:relative;z-index:1}
+.page{display:none;animation:pageIn .4s ease both}.page.act{display:block}
+.btn-p{background:linear-gradient(135deg,var(--gr),var(--ol));color:var(--bg);border:none;padding:13px 28px;border-radius:50px;font-weight:600;font-size:14px;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:6px}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(125,164,8,.35)}
+.btn-s{background:transparent;color:var(--sg);border:1.5px solid rgba(185,186,118,.35);padding:12px 26px;border-radius:50px;font-weight:500;font-size:14px;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:6px}
+.btn-s:hover{border-color:var(--sg);color:var(--fg);background:rgba(185,186,118,.07)}
+.btn-go{background:rgba(125,164,8,.1);color:var(--gr);border:1px solid rgba(125,164,8,.3);padding:8px 18px;border-radius:50px;font-size:12px;font-weight:500;cursor:pointer;transition:var(--tr)}.btn-go:hover{background:rgba(125,164,8,.2)}
+.btn-back{display:inline-flex;align-items:center;gap:7px;color:var(--sg);font-size:13px;cursor:pointer;transition:var(--tr);border:none;background:none}.btn-back:hover{color:var(--fg);transform:translateX(-3px)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 36px 70px;text-align:center;position:relative}
+.h-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(125,164,8,.12);border:1px solid rgba(125,164,8,.3);border-radius:50px;padding:7px 17px;font-size:13px;color:var(--gr);margin-bottom:26px;letter-spacing:.04em;font-weight:500}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(36px,7vw,84px);line-height:1;letter-spacing:-.03em;margin-bottom:18px;animation:fadeUp .8s .1s ease both}
+.hero h1 .pln{color:var(--fg)}.hero h1 .gr{font-style:italic;background:linear-gradient(120deg,var(--gr) 0%,var(--sg) 50%,var(--ol) 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+.h-sub{font-size:16px;color:var(--fg2);max-width:510px;line-height:1.75;margin-bottom:34px;font-weight:300;animation:fadeUp .8s .25s ease both}.h-sub strong{color:var(--sg);font-weight:500}
+.h-sw{width:100%;max-width:620px;position:relative;margin-bottom:22px;animation:fadeUp .8s .4s ease both}
+.h-sw input{background:rgba(255,255,255,.05);border:1.5px solid rgba(185,186,118,.25);border-radius:50px;padding:17px 145px 17px 52px;color:var(--fg);font-size:16px;width:100%;outline:none;transition:var(--tr)}
+.h-sw input::placeholder{color:rgba(185,186,118,.4)}.h-sw input:focus{border-color:var(--gr);background:rgba(125,164,8,.06);box-shadow:0 0 0 4px rgba(125,164,8,.11)}
+.h-si{position:absolute;left:19px;top:50%;transform:translateY(-50%);font-size:19px}
+.h-sb{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,var(--gr),var(--ol));color:var(--bg);border:none;padding:10px 22px;border-radius:50px;font-weight:600;font-size:13px;cursor:pointer;transition:var(--tr)}.h-sb:hover{transform:translateY(-50%) translateY(-1px);box-shadow:0 8px 20px rgba(125,164,8,.35)}
+.tech-pills{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:38px;animation:fadeUp .8s .5s ease both}
+.tp{font-size:12px;color:var(--fg3);border:1px solid rgba(185,186,118,.2);border-radius:50px;padding:5px 13px;cursor:pointer;transition:var(--tr)}.tp:hover{border-color:rgba(125,164,8,.6);color:var(--gr);background:rgba(125,164,8,.07)}
+.h-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .6s ease both}
+.s-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;color:rgba(185,186,118,.3);letter-spacing:.12em;display:flex;flex-direction:column;align-items:center;gap:5px;animation:float 3s ease-in-out infinite}
+.stats-band{background:rgba(165,107,60,.06);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);padding:34px 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.stat-c{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:15px;padding:20px 16px;text-align:center;transition:var(--tr)}.stat-c:hover{background:rgba(125,164,8,.06);border-color:var(--bdr2)}
+.sv{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;background:linear-gradient(135deg,var(--gr),var(--sg));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.sl{font-size:12px;color:var(--fg3);margin-top:6px}
+.sec{padding:80px 36px}.sec-tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:11px}.sec-title{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.02em;color:var(--fg);font-size:clamp(26px,4vw,48px)}
+.how-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;max-width:880px;margin:48px auto 0}
+.hw{padding:32px 26px;border-radius:var(--r);position:relative;overflow:hidden;transition:var(--tr)}.hw:hover{transform:translateY(-4px)}.hw.mid{background:rgba(125,164,8,.08);border:1px solid rgba(125,164,8,.25)}.hw.sid{border:1px solid var(--bdr)}
+.hw-n{position:absolute;top:9px;right:13px;font-family:'Playfair Display',serif;font-size:58px;font-weight:900;color:rgba(185,186,118,.04);line-height:1}
+.hw-i{font-size:28px;margin-bottom:13px}.hw h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--fg);margin-bottom:8px}.hw p{font-size:13px;color:var(--fg3);line-height:1.7}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:36px}
+.sc{background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:var(--r);padding:20px;transition:var(--tr);cursor:pointer}.sc:hover{transform:translateY(-5px);border-color:rgba(125,164,8,.4);background:rgba(125,164,8,.05);box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.sav{width:46px;height:46px;border-radius:50%;object-fit:cover;margin-bottom:11px;border:2px solid var(--bdr)}
+.sav-d{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.sav-d.gn{background:#4ade80;animation:pulse 2s infinite}.sav-d.or{background:#fb923c}
+.sn{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);margin-bottom:2px}.sr{font-size:12px;color:var(--fg3);margin-bottom:11px}
+.sb{display:inline-block;font-size:10px;padding:3px 9px;border-radius:50px;margin:2px 2px 2px 0;font-weight:500}
+.sb.gn{background:rgba(125,164,8,.15);color:var(--gr);border:1px solid rgba(125,164,8,.2)}.sb.bn{background:rgba(165,107,60,.15);color:var(--br);border:1px solid rgba(165,107,60,.2)}.sb.ol{background:rgba(128,127,16,.15);color:var(--sg);border:1px solid rgba(128,127,16,.2)}
+.sm{display:flex;justify-content:space-between;align-items:center;margin:11px 0}.sm-r{font-size:13px;color:var(--sg)}.sm-p{font-size:12px;color:var(--fg3)}
+.sp{font-size:12px;color:var(--gr);font-weight:500;margin-bottom:11px}
+.ca{display:flex;gap:7px}.ca button{flex:1;padding:8px;font-size:12px;border-radius:50px;font-weight:500}
+.tc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:36px}
+.tc{background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:var(--r);padding:26px;transition:var(--tr)}.tc:hover{border-color:rgba(165,107,60,.3);background:rgba(165,107,60,.04)}
+.tc-s{font-size:14px;margin-bottom:13px}.tc-q{font-size:14px;color:var(--fg2);line-height:1.7;font-style:italic;margin-bottom:17px}
+.tc-a{display:flex;align-items:center;gap:9px}.tc-av{width:34px;height:34px;border-radius:50%;object-fit:cover}.tc-n{font-size:13px;font-weight:600;color:var(--fg)}.tc-ro{font-size:11px;color:var(--fg3)}
+.cmp-w{margin-top:36px;overflow-x:auto}.cmp-t{width:100%;border-collapse:collapse}
+.cmp-t th,.cmp-t td{padding:13px 16px;text-align:left;font-size:13px;border-bottom:1px solid var(--bdr)}
+.cmp-t th{color:var(--fg3);font-weight:500;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.cmp-t td:first-child{font-weight:600;color:var(--fg)}.cmp-t .kc{background:rgba(125,164,8,.06);border-left:2px solid var(--gr)}
+.ab-h{height:48vh;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:54px 36px}
+.ab-h img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ab-ho{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,13,9,1) 0%,rgba(15,13,9,.35) 65%,transparent 100%)}
+.ab-hc{position:relative;z-index:2}
+.ab-hc h1{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,54px);font-weight:900;font-style:italic;line-height:1.1}
+.ab-ct{display:grid;grid-template-columns:1fr 330px;gap:56px;padding:56px 36px}
+.ab-ar h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--fg);margin:28px 0 12px}.ab-ar h2:first-child{margin-top:0}
+.ab-ar p{font-size:15px;color:var(--fg2);line-height:1.85;margin-bottom:17px}
+.ab-sb{position:sticky;top:86px;height:fit-content}
+.sq{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--sg);line-height:1.4;padding:26px;border-left:3px solid var(--gr);background:rgba(125,164,8,.05);border-radius:0 15px 15px 0;margin-bottom:22px}
+.ss{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px;margin-bottom:18px}
+.ss-r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr)}.ss-r:last-child{border-bottom:none}
+.ss-v{font-family:'Playfair Display',serif;font-size:21px;font-weight:900;color:var(--gr)}.ss-l{font-size:12px;color:var(--fg3)}
+.tc-ld{display:flex;flex-wrap:wrap;gap:7px}.vt{font-size:12px;padding:5px 12px;border-radius:50px;background:rgba(165,107,60,.12);color:var(--br);border:1px solid rgba(165,107,60,.2)}
+.vg{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;padding:0 36px 56px}
+.vc{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:26px 20px;text-align:center;transition:var(--tr)}.vc:hover{border-color:var(--bdr2);transform:translateY(-4px)}
+.vi{font-size:30px;margin-bottom:12px}.vc h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);margin-bottom:7px}.vc p{font-size:12px;color:var(--fg3);line-height:1.65}
+.ph{padding:56px 36px 36px}
+.ph h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,46px);font-weight:900;font-style:italic;margin-bottom:7px}
+.ph p{font-size:15px;color:var(--fg2)}.ph .cnt{color:var(--gr);font-weight:600}
+.fb{padding:0 36px 26px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.fs{position:relative;flex:1;min-width:190px;max-width:320px}
+.fs input{background:rgba(255,255,255,.05);border:1.5px solid var(--bdr);border-radius:50px;padding:9px 14px 9px 34px;color:var(--fg);font-size:13px;width:100%;outline:none;transition:var(--tr)}.fs input:focus{border-color:var(--gr)}.fs input::placeholder{color:var(--fg3)}
+.fs-i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px}
+.fb-btn{font-size:12px;padding:7px 15px;border-radius:50px;border:1px solid var(--bdr);background:transparent;color:var(--sg);cursor:pointer;transition:var(--tr)}.fb-btn:hover,.fb-btn.act{border-color:var(--gr);color:var(--gr);background:rgba(125,164,8,.08)}
+.sg-g{padding:0 36px 56px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.co-g{padding:0 36px 56px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cc{background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:var(--r);padding:22px;transition:var(--tr);cursor:pointer;position:relative}.cc:hover{transform:translateY(-5px);border-color:rgba(165,107,60,.4);background:rgba(165,107,60,.04);box-shadow:0 18px 45px rgba(0,0,0,.3)}
+.co-lg{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:13px}
+.co-n{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--fg);margin-bottom:3px}.co-s{font-size:11px;color:var(--fg3);margin-bottom:9px}
+.co-d{font-size:13px;color:var(--fg2);line-height:1.55;margin-bottom:13px}
+.co-m{display:flex;gap:13px;margin-bottom:13px}.co-b{font-size:12px;color:var(--gr);font-weight:600}.co-dl{font-size:12px;color:var(--fg3)}
+.ub{position:absolute;top:13px;right:13px;font-size:10px;font-weight:700;color:#ef4444;background:rgba(220,50,50,.18);border:1px solid rgba(220,50,50,.35);padding:3px 8px;border-radius:50px;letter-spacing:.07em;animation:urgent 2s ease-in-out infinite}
+.nb{position:absolute;top:13px;right:13px;font-size:10px;font-weight:700;color:var(--gr);background:rgba(125,164,8,.15);border:1px solid rgba(125,164,8,.3);padding:3px 8px;border-radius:50px}
+.pb{height:300px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:36px}
+.pb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.5)}
+.pb-o{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,13,9,1) 0%,rgba(15,13,9,.2) 80%)}
+.pb-c{position:relative;z-index:2;display:flex;align-items:flex-end;gap:22px;width:100%}
+.pb-av{width:84px;height:84px;border-radius:50%;border:3px solid var(--gr);object-fit:cover;flex-shrink:0}
+.pb-av2{width:84px;height:84px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:38px;border:3px solid var(--br);background:var(--bg3);flex-shrink:0}
+.pb-n{font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,36px);font-weight:900;color:var(--fg);margin-bottom:5px}.pb-r{font-size:14px;color:var(--fg2)}
+.pc{display:grid;grid-template-columns:1fr 310px;gap:44px;padding:44px 36px}
+.pa p{font-size:15px;color:var(--fg2);line-height:1.85}.pa h2{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--fg);margin:26px 0 11px}.pa h2:first-child{margin-top:0}
+.ps{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px;margin-bottom:14px}.ps h3{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:13px;letter-spacing:.04em}
+.skbw{margin-bottom:14px}.skbl{display:flex;justify-content:space-between;font-size:12px;color:var(--fg2);margin-bottom:5px}
+.skbt{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}.skbf{height:100%;background:linear-gradient(90deg,var(--dbr),var(--gr));border-radius:2px;transition:width 1.2s ease;width:0}
+.pi-c{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--r2);padding:13px;margin-bottom:9px;cursor:pointer;transition:var(--tr)}.pi-c:hover{border-color:var(--bdr2)}.pi-c h4{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:3px}.pi-c p{font-size:12px;color:var(--fg3)}
+.rv-i{padding:13px 0;border-bottom:1px solid var(--bdr)}.rv-i:last-child{border-bottom:none}.rv-s{font-size:12px;margin-bottom:5px}.rv-t{font-size:12px;color:var(--fg2);line-height:1.6;margin-bottom:5px;font-style:italic}.rv-a{font-size:11px;color:var(--fg3)}
+.tr-r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr);font-size:13px}.tr-r:last-child{border-bottom:none}.tr-t{color:var(--fg2)}.tr-p{color:var(--gr);font-weight:600}
+.co-g2{display:grid;grid-template-columns:1fr 1fr;gap:54px;padding:54px 36px}
+.ci h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,42px);font-weight:900;font-style:italic;margin-bottom:18px}.ci p{font-size:14px;color:var(--fg2);line-height:1.8;margin-bottom:16px}
+.ci-inf{display:flex;flex-direction:column;gap:11px;margin:22px 0}
+.ci-it{display:flex;align-items:center;gap:11px;font-size:13px;color:var(--fg2)}
+.ci-ic{width:34px;height:34px;border-radius:9px;background:rgba(125,164,8,.1);border:1px solid rgba(125,164,8,.2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.so-r{display:flex;gap:9px;margin-top:18px}
+.so-b{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:var(--tr)}.so-b:hover{border-color:var(--gr);background:rgba(125,164,8,.1);transform:translateY(-2px)}
+.fq-i{border-bottom:1px solid var(--bdr)}
+.fq-q{display:flex;justify-content:space-between;align-items:center;padding:15px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--fg);transition:var(--tr)}.fq-q:hover{color:var(--gr)}
+.fq-a{font-size:13px;color:var(--fg2);line-height:1.7;padding:0 0 15px;display:none}.fq-i.op .fq-a{display:block;animation:fadeUp .3s ease}.fq-ar{transition:var(--tr)}.fq-i.op .fq-ar{transform:rotate(180deg)}
+.cf{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:34px}
+.fg{margin-bottom:16px}.fl{display:block;font-size:12px;font-weight:600;color:var(--fg3);margin-bottom:7px;letter-spacing:.06em;text-transform:uppercase}
+.fi,.fsel,.fta{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--bdr);border-radius:var(--r2);padding:11px 15px;color:var(--fg);font-size:14px;outline:none;transition:var(--tr)}.fi:focus,.fsel:focus,.fta:focus{border-color:var(--gr);background:rgba(125,164,8,.05)}.fi::placeholder,.fta::placeholder{color:var(--fg3)}.fta{min-height:115px;resize:vertical}.fsel{appearance:none;cursor:pointer}.fsel option{background:var(--bg3)}
+.rg{display:flex;gap:11px}
+.rl{flex:1;display:flex;align-items:center;gap:7px;padding:11px 14px;background:rgba(255,255,255,.04);border:1.5px solid var(--bdr);border-radius:var(--r2);cursor:pointer;transition:var(--tr);font-size:13px}.rl:hover{border-color:var(--gr)}.rl input{display:none}.rl.ck{border-color:var(--gr);background:rgba(125,164,8,.08);color:var(--gr)}
+.cb{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--fg3);cursor:pointer}.cb input{margin-top:2px;accent-color:var(--gr)}
+.fs-ok{text-align:center;padding:36px 18px;display:none}.fs-ok.sh{display:block;animation:fadeUp .4s ease}.fs-ok-i{font-size:46px;margin-bottom:14px}.fs-ok h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;margin-bottom:7px}.fs-ok p{font-size:14px;color:var(--fg2)}
+.up-l{display:grid;grid-template-columns:250px 1fr;gap:28px;padding:36px}
+.u-sb{position:sticky;top:86px;height:fit-content}
+.u-c{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:22px;text-align:center;margin-bottom:14px}
+.u-av{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--gr);margin:0 auto 11px}
+.u-n{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:3px}.u-r{font-size:12px;color:var(--fg3)}
+.u-ni{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:var(--r2);font-size:13px;color:var(--sg);cursor:pointer;transition:var(--tr);margin-bottom:2px}.u-ni:hover,.u-ni.act{background:rgba(125,164,8,.1);color:var(--fg)}.u-ni.act{border-left:2px solid var(--gr)}
+.pp{display:none;animation:fadeUp .3s ease}.pp.act{display:block}.pt{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:26px}
+.st-r{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:26px}
+.st-m{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:16px;text-align:center}
+.st-mv{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gr)}.st-ml{font-size:11px;color:var(--fg3);margin-top:3px}
+.set-s{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);margin-bottom:14px;overflow:hidden}
+.set-h{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;cursor:pointer}.set-h h3{font-size:14px;font-weight:600}
+.set-b{padding:0 18px 18px;display:none}.set-s.op .set-b{display:block}
+.tg-w{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--bdr);font-size:13px;color:var(--fg2)}.tg-w:last-child{border-bottom:none}
+.tgl{width:38px;height:21px;border-radius:11px;background:rgba(255,255,255,.1);position:relative;cursor:pointer;transition:var(--tr);flex-shrink:0}.tgl.on{background:var(--gr)}.tgl::after{content:'';position:absolute;width:15px;height:15px;border-radius:50%;background:white;top:3px;left:3px;transition:var(--tr)}.tgl.on::after{left:20px}
+.nf-i{display:flex;align-items:flex-start;gap:13px;padding:13px 0;border-bottom:1px solid var(--bdr)}.nf-i:last-child{border-bottom:none}
+.nf-ic{font-size:19px;margin-top:1px}.nf-t{font-size:13px;color:var(--fg2);line-height:1.5;flex:1}.nf-tm{font-size:11px;color:var(--fg3);white-space:nowrap}.nf-d{width:7px;height:7px;border-radius:50%;background:var(--gr);margin-top:4px;flex-shrink:0}
+.kb{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kb-c{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px}.kb-ct{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:13px;color:var(--fg3)}
+.kb-k{background:var(--bg);border:1px solid var(--bdr);border-radius:var(--r2);padding:13px;margin-bottom:9px}.kb-k h4{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:3px}.kb-k p{font-size:11px;color:var(--fg3);margin-bottom:9px}
+.pr-b{height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}.pr-f{height:100%;background:linear-gradient(90deg,var(--dbr),var(--gr));border-radius:2px}
+.msg-l{display:grid;grid-template-columns:230px 1fr;gap:0;background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;height:460px}
+.ml{border-right:1px solid var(--bdr);overflow-y:auto}
+.mi{padding:13px 15px;border-bottom:1px solid var(--bdr);cursor:pointer;transition:var(--tr)}.mi:hover,.mi.act{background:rgba(125,164,8,.08)}
+.mi-n{font-size:13px;font-weight:600;color:var(--fg);margin-bottom:2px}.mi-p{font-size:11px;color:var(--fg3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi-t{font-size:10px;color:var(--fg3);float:right}
+.mc{display:flex;flex-direction:column}
+.mc-h{padding:15px 18px;border-bottom:1px solid var(--bdr);font-size:14px;font-weight:600}
+.mc-b{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:11px}
+.cb2{max-width:68%;padding:9px 13px;border-radius:15px;font-size:13px;line-height:1.5}.cb2.th{background:rgba(255,255,255,.07);color:var(--fg2);align-self:flex-start;border-radius:4px 15px 15px 15px}.cb2.me{background:linear-gradient(135deg,var(--dbr),var(--gr));color:white;align-self:flex-end;border-radius:15px 4px 15px 15px}
+.mc-f{padding:11px 15px;border-top:1px solid var(--bdr);display:flex;gap:7px}.mc-f input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:50px;padding:8px 15px;color:var(--fg);font-size:13px;outline:none}.mc-f button{background:var(--gr);color:var(--bg);border:none;border-radius:50px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:800;display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .2s ease}
+.mb{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:34px;width:100%;max-width:460px;position:relative;animation:scaleIn .3s ease;max-height:90vh;overflow-y:auto}
+.mc2{position:absolute;top:14px;right:14px;background:none;border:none;font-size:21px;color:var(--fg3);cursor:pointer;transition:var(--tr);line-height:1}.mc2:hover{color:var(--fg);transform:rotate(90deg)}
+.mt{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:5px}.ms{font-size:13px;color:var(--fg3);margin-bottom:26px}
+.at-s{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+.at-b{padding:15px;border-radius:var(--r2);border:2px solid var(--bdr);background:transparent;color:var(--fg2);font-size:13px;font-weight:500;cursor:pointer;transition:var(--tr);text-align:center}.at-b:hover,.at-b.act{border-color:var(--gr);color:var(--fg);background:rgba(125,164,8,.08)}
+.at-i{font-size:22px;margin-bottom:7px;display:block}
+.bk-t{position:fixed;bottom:28px;right:28px;z-index:400;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--dbr),var(--gr));border:none;color:white;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 22px rgba(0,0,0,.3);transition:var(--tr);opacity:0;transform:translateY(14px);pointer-events:none}.bk-t.sh{opacity:1;transform:translateY(0);pointer-events:all}.bk-t:hover{transform:translateY(-2px)}
+.ck-b{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:13px 18px;display:flex;align-items:center;gap:14px;font-size:12px;color:var(--fg2);z-index:700;max-width:580px;width:90%;box-shadow:var(--sh);animation:fadeUp .4s 2.5s ease both}
+.p404{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;padding:36px}
+.p404 h1{font-family:'Playfair Display',serif;font-size:96px;font-weight:900;color:var(--gr);line-height:1;margin-bottom:14px}
+.p404 h2{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:11px}.p404 p{color:var(--fg2);margin-bottom:26px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.vi{opacity:1;transform:translateY(0)}
+footer{background:var(--bg2);border-top:1px solid var(--bdr);padding:56px 36px 28px}
+.fg2{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px}
+.fb2 p{font-size:13px;color:var(--fg3);line-height:1.7;margin:14px 0 18px;max-width:270px}
+.fc h4{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);margin-bottom:14px}
+.fl2{display:block;font-size:13px;color:var(--fg3);margin-bottom:8px;cursor:pointer;transition:var(--tr)}.fl2:hover{color:var(--sg)}
+.fn{display:flex;gap:7px;margin-top:18px}.fn input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--bdr);border-radius:50px;padding:9px 15px;color:var(--fg);font-size:13px;outline:none}.fn input::placeholder{color:var(--fg3)}
+.fn button{background:var(--gr);color:var(--bg);border:none;border-radius:50px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer}.fn button:hover{background:#8BC00A}
+.fb3{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--bdr);font-size:12px;color:var(--fg3)}
+.fs2{display:flex;gap:9px}
+@media(max-width:1024px){.cg,.sg-g{grid-template-columns:repeat(2,1fr)}.co-g{grid-template-columns:repeat(2,1fr)}.ab-ct{grid-template-columns:1fr}.ab-sb{position:static}.vg{grid-template-columns:repeat(2,1fr)}.fg2{grid-template-columns:1fr 1fr}.stats-band{grid-template-columns:repeat(2,1fr)}.how-g{grid-template-columns:1fr;gap:11px}.pc{grid-template-columns:1fr}.up-l{grid-template-columns:1fr}.u-sb{position:static}.kb{grid-template-columns:1fr}.co-g2{grid-template-columns:1fr}.tc-g{grid-template-columns:1fr}.msg-l{height:auto;grid-template-columns:1fr}.ml{border-right:none;border-bottom:1px solid var(--bdr);max-height:190px}}
+@media(max-width:768px){nav{padding:11px 15px}.n-links{display:none}.n-srch{display:none}.hero{padding:76px 18px 55px}.sec{padding:55px 18px}.sg-g,.cg,.co-g{grid-template-columns:1fr;padding:0 18px 36px}.fb{padding:0 18px 18px}.ph{padding:36px 18px 22px}footer{padding:36px 18px 22px}.fg2{grid-template-columns:1fr;gap:26px}.pb{padding:22px 18px}.pc{padding:26px 18px}.co-g2{padding:36px 18px}.ab-ct{padding:36px 18px 26px}.vg{grid-template-columns:1fr;padding:0 18px 36px}.stats-band{padding:22px 18px}.up-l{padding:18px}.st-r{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<!-- LOADER -->
+<div id="loader"><div class="ld-logo">ko<span>a</span>la</div><div class="ld-bar-w"><div class="ld-bar"></div></div><div class="ld-sub">Chargement de la plateforme…</div></div>
+<!-- BG -->
+<div class="bg-orbs"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<span class="leaf-bg" style="left:5%;animation-duration:15s;font-size:16px">🌿</span>
+<span class="leaf-bg" style="left:22%;animation-duration:20s;animation-delay:3s;font-size:21px">🌿</span>
+<span class="leaf-bg" style="left:45%;animation-duration:13s;animation-delay:7s;font-size:14px">🍃</span>
+<span class="leaf-bg" style="left:68%;animation-duration:18s;animation-delay:1s;font-size:18px">🌿</span>
+<span class="leaf-bg" style="left:85%;animation-duration:22s;animation-delay:5s;font-size:15px">🍃</span>
+<!-- NAV -->
+<nav id="nav">
+  <div class="n-logo" onclick="nav('home')">
+    <svg width="32" height="32" viewBox="0 0 38 38"><ellipse cx="19" cy="22" rx="13" ry="11" fill="#7A4C2C"/><ellipse cx="9" cy="12" rx="6" ry="6" fill="#7A4C2C"/><ellipse cx="29" cy="12" rx="6" ry="6" fill="#7A4C2C"/><ellipse cx="9" cy="12" rx="4" ry="4" fill="#B9BA76"/><ellipse cx="29" cy="12" rx="4" ry="4" fill="#B9BA76"/><ellipse cx="19" cy="22" rx="9" ry="7.5" fill="#B9BA76"/><ellipse cx="19" cy="24.5" rx="3.5" ry="2.5" fill="#A56B3C"/><circle cx="16" cy="19.5" r=".8" fill="#fff"/><circle cx="23" cy="19.5" r=".8" fill="#fff"/></svg>
+    <span class="n-logo-t">koala</span>
+  </div>
+  <div class="n-links">
+    <span class="n-lnk" data-p="about" onclick="nav('about')">Notre histoire</span>
+    <span class="n-lnk" data-p="students" onclick="nav('students')">Étudiants</span>
+    <span class="n-lnk" data-p="companies" onclick="nav('companies')">Entreprises</span>
+    <span class="n-lnk" data-p="contact" onclick="nav('contact')">Contact</span>
+  </div>
+  <div class="n-right">
+    <div class="n-srch">
+      <span class="n-srch-i">🔍</span>
+      <input id="gSearch" placeholder="Rechercher…" oninput="doSearch(this.value)" onfocus="showSD()" onblur="setTimeout(hideSD,200)"/>
+      <div class="srch-drop" id="sDrop"></div>
+    </div>
+    <div class="p-btn-w">
+      <button class="p-btn" onclick="togglePM()" title="Mon compte">👤</button>
+      <div class="p-drop" id="pMenu">
+        <div class="dd" onclick="nav('profile');closeMn()">👤 Mon profil</div>
+        <div class="dd" onclick="nav('profile-settings');closeMn()">⚙️ Paramètres</div>
+        <div class="dd" onclick="nav('profile-notifs');closeMn()">🔔 Notifications</div>
+        <div class="dd" onclick="nav('profile-projects');closeMn()">📁 Mes projets</div>
+        <div class="dd" onclick="nav('profile-messages');closeMn()">💬 Mes messages</div>
+        <div class="dd" onclick="nav('profile-favorites');closeMn()">⭐ Mes favoris</div>
+        <div class="dd-div"></div>
+        <div class="dd bn" onclick="openM('register');closeMn()">➕ Créer un compte</div>
+        <div class="dd gn" onclick="openM('login');closeMn()">🔑 Se connecter</div>
+        <div class="dd rd" onclick="closeMn()">🚪 Déconnexion</div>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- APP -->
+<div id="app">
+<!-- HOME -->
+<div id="page-home" class="page act">
+<section class="hero">
+  <div class="h-badge">🐨 La plateforme qui connecte talents &amp; ambitions</div>
+  <h1><span class="pln">Votre site web,</span><br><span class="gr">codé par des étudiants.</span></h1>
+  <p class="h-sub">Des entreprises qui ont besoin d'un site. Des étudiants qui ont du talent. <strong>Koala</strong> les réunit simplement, à prix accessible.</p>
+  <div class="h-sw">
+    <span class="h-si">🔍</span>
+    <input id="hSearch" placeholder="Chercher un étudiant en React…"/>
+    <button class="h-sb" onclick="nav('students')">Trouver →</button>
+  </div>
+  <div class="tech-pills">
+    <span class="tp" onclick="nav('students')">React</span><span class="tp" onclick="nav('students')">WordPress</span><span class="tp" onclick="nav('students')">Shopify</span><span class="tp" onclick="nav('students')">Node.js</span><span class="tp" onclick="nav('students')">UI/UX</span><span class="tp" onclick="nav('students')">Flutter</span><span class="tp" onclick="nav('students')">PHP</span><span class="tp" onclick="nav('students')">Figma</span>
+  </div>
+  <div class="h-ctas">
+    <button class="btn-p" onclick="nav('companies')">Je suis une entreprise →</button>
+    <button class="btn-s" onclick="nav('students')">Je suis étudiant(e)</button>
+  </div>
+  <div class="s-hint"><span>DÉCOUVRIR</span><span style="font-size:15px">↓</span></div>
+</section>
+<div class="stats-band">
+  <div class="stat-c rv"><div class="sv" data-count="2400" data-suf="+">0</div><div class="sl">Étudiants actifs</div></div>
+  <div class="stat-c rv"><div class="sv" data-count="890" data-suf="+">0</div><div class="sl">Projets livrés</div></div>
+  <div class="stat-c rv"><div class="sv" data-count="98" data-suf="%">0</div><div class="sl">Clients satisfaits</div></div>
+  <div class="stat-c rv"><div class="sv" data-count="3" data-suf="×">0</div><div class="sl">Moins cher qu'une agence</div></div>
+</div>
+<section class="sec">
+  <div style="text-align:center" class="rv"><div class="sec-tag" style="color:var(--gr)">Comment ça marche</div><div class="sec-title">Simple comme 🐨</div></div>
+  <div class="how-g">
+    <div class="hw sid rv"><div class="hw-n">01</div><div class="hw-i">🏢</div><h3>Publiez votre besoin</h3><p>Décrivez votre projet en quelques lignes. Gratuit, sans engagement.</p></div>
+    <div class="hw mid rv"><div class="hw-n">02</div><div class="hw-i">🎓</div><h3>Recevez des profils</h3><p>Des étudiants qualifiés vous contactent. Choisissez le profil idéal.</p></div>
+    <div class="hw sid rv"><div class="hw-n">03</div><div class="hw-i">🚀</div><h3>Lancez le projet</h3><p>Suivez l'avancement, validez les étapes. Paiement sécurisé à la livraison.</p></div>
+  </div>
+</section>
+<section class="sec" style="padding-top:0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end" class="rv">
+    <div><div class="sec-tag" style="color:var(--br)">Talents disponibles</div><div class="sec-title">Étudiants en vedette</div></div>
+    <button class="btn-s" onclick="nav('students')" style="font-size:13px;padding:10px 20px">Voir tous →</button>
+  </div>
+  <div class="cg" id="featStudents"></div>
+</section>
+<section class="sec" style="background:rgba(165,107,60,.04);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)">
+  <div style="text-align:center" class="rv"><div class="sec-tag" style="color:var(--ol)">Ils témoignent</div><div class="sec-title">Ce qu'ils disent de Koala</div></div>
+  <div class="tc-g">
+    <div class="tc rv"><div class="tc-s">⭐⭐⭐⭐⭐</div><p class="tc-q">"Koala nous a permis d'avoir un site professionnel pour 450€. En agence, on nous demandait 4 000€ minimum. Le résultat est bluffant !"</p><div class="tc-a"><img class="tc-av" src="https://i.pravatar.cc/150?img=47" alt=""/><div><div class="tc-n">Marie Dupont</div><div class="tc-ro">Fleuriste, Paris 11e</div></div></div></div>
+    <div class="tc rv"><div class="tc-s">⭐⭐⭐⭐⭐</div><p class="tc-q">"J'ai réalisé 3 projets via Koala en 2 mois. J'ai gagné 900€ et surtout un portfolio solide. C'est exactement ce dont j'avais besoin !"</p><div class="tc-a"><img class="tc-av" src="https://i.pravatar.cc/150?img=12" alt=""/><div><div class="tc-n">Lucas Martin</div><div class="tc-ro">Étudiant BUT MMI, Lyon</div></div></div></div>
+    <div class="tc rv"><div class="tc-s">⭐⭐⭐⭐⭐</div><p class="tc-q">"Notre asso sportive avait besoin d'un site. Koala nous a mis en relation avec une étudiante talentueuse. Livré en 10 jours, parfait !"</p><div class="tc-a"><img class="tc-av" src="https://i.pravatar.cc/150?img=32" alt=""/><div><div class="tc-n">Sophie Bernard</div><div class="tc-ro">Présidente, Asso Run&amp;Fit</div></div></div></div>
+  </div>
+</section>
+<section class="sec rv">
+  <div style="text-align:center;margin-bottom:36px"><div class="sec-tag" style="color:var(--sg)">Pourquoi nous choisir</div><div class="sec-title">Koala vs la concurrence</div></div>
+  <div class="cmp-w"><table class="cmp-t"><thead><tr><th>Critère</th><th>Agence web</th><th>Malt (freelance)</th><th>Fiverr/Upwork</th><th class="kc" style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gr)">🐨 Koala</th></tr></thead><tbody>
+    <tr><td>Prix moyen</td><td>2 000–10 000€</td><td>1 500–3 000€</td><td>Variable</td><td class="kc" style="color:var(--gr);font-weight:600">300–800€</td></tr>
+    <tr><td>Cible principale</td><td>PME / Grands comptes</td><td>Entreprises tech</td><td>International</td><td class="kc" style="color:var(--gr);font-weight:600">TPE / Auto-ent.</td></tr>
+    <tr><td>Plateforme française</td><td>✅</td><td>✅</td><td>❌</td><td class="kc">✅</td></tr>
+    <tr><td>Profils étudiants vérifiés</td><td>❌</td><td>❌</td><td>❌</td><td class="kc" style="color:var(--gr);font-weight:600">✅</td></tr>
+    <tr><td>Commission</td><td>—</td><td>10%</td><td>20%</td><td class="kc" style="color:var(--gr);font-weight:600">15%</td></tr>
+    <tr><td>Accessible TPE</td><td>❌</td><td>⚠️ Parfois</td><td>⚠️ Variable</td><td class="kc" style="color:var(--gr);font-weight:600">✅</td></tr>
+  </tbody></table></div>
+</section>
+<div style="margin:0 36px 70px;background:linear-gradient(135deg,rgba(122,76,44,.28),rgba(125,164,8,.14));border:1px solid rgba(185,186,118,.1);border-radius:22px;padding:50px 40px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden" class="rv">
+  <div><h2 style="font-family:'Playfair Display',serif;font-size:clamp(20px,3.5vw,38px);font-weight:900;line-height:1.1;letter-spacing:-.02em">Prêt à lancer<br><em style="color:var(--sg)">votre projet ?</em></h2><p style="font-size:13px;color:var(--fg3);margin-top:8px">Rejoignez +2 400 étudiants et entreprises déjà sur Koala.</p></div>
+  <div style="display:flex;gap:12px;flex-shrink:0"><button class="btn-p" onclick="openM('register')">Commencer gratuitement</button><button class="btn-s" onclick="nav('about')">En savoir plus</button></div>
+</div>
+</div>
+<!-- ABOUT -->
+<div id="page-about" class="page">
+<div class="ab-h"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1400&q=80" alt=""/><div class="ab-ho"></div><div class="ab-hc"><p style="font-size:13px;color:var(--gr);letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px">Notre histoire</p><h1>Né d'un constat simple.</h1></div></div>
+<div class="ab-ct">
+  <div class="ab-ar">
+    <h2>L'origine de Koala</h2>
+    <p>Tout a commencé lors d'une conversation entre deux étudiants en marketing digital. L'un venait d'aider sa mère à créer un site pour sa boutique de fleurs. La facture d'une agence locale ? 3 800 euros. Le résultat obtenu avec les compétences de son fils étudiant ? Identique. Ce paradoxe les a frappés : d'un côté, des milliers de petites entreprises françaises qui peinent à financer leur présence numérique. De l'autre, une génération entière d'étudiants du numérique, brillants, motivés, mais sans portfolio ni revenus pour montrer leur valeur.</p>
+    <p>Koala est né de cette fracture. Une plateforme pensée non pas comme un simple intermédiaire, mais comme un véritable pont entre deux mondes qui ont tout à gagner à se rencontrer.</p>
+    <h2>Le problème que nous résolvons</h2>
+    <p>En France, 15% des TPE et micro-entreprises n'ont toujours pas de site web. Parmi elles, une sur cinq invoque le manque de budget comme frein principal. Pourtant, 79% des dirigeants de petites structures reconnaissent que le numérique est essentiel à leur croissance. Cette contradiction crée un marché immense, sous-servi, que les agences traditionnelles ne peuvent pas adresser — leurs tarifs démarrent à 2 000 euros pour le projet le plus simple.</p>
+    <p>Simultanément, la France forme chaque année plus de 216 000 étudiants aux métiers du numérique. Ces jeunes talents maîtrisent React, WordPress, Shopify, Flutter et des dizaines d'autres technologies. Mais ils manquent d'expérience professionnelle concrète, de clients réels, de projets qui parlent dans un CV. L'équation est évidente. Koala la résout.</p>
+    <h2>Notre mission &amp; nos valeurs</h2>
+    <p>Koala n'est pas une marketplace comme les autres. Nous ne croyons pas à la course au prix le plus bas ni à la mise en concurrence brutale des talents. Notre approche est différente : chaque étudiant inscrit est vérifié, chaque profil est soigneusement construit, et chaque projet est suivi par notre équipe jusqu'à la livraison finale.</p>
+    <p>Nous croyons que l'accessibilité au numérique est un enjeu démocratique. Qu'une boulangerie artisanale de province a autant le droit à un beau site web qu'une startup parisienne. Et que les talents de nos universités méritent d'être reconnus avant même l'obtention de leur diplôme.</p>
+    <h2>L'équipe fondatrice</h2>
+    <p>Nous sommes deux étudiants en marketing digital, passionnés par le web et l'entrepreneuriat. Convaincus que la meilleure façon d'apprendre est de faire, nous avons lancé Koala comme projet scolaire — mais avec la conviction de le transformer en véritable plateforme nationale. Notre complémentarité est notre force : l'un maîtrise le développement et le design, l'autre la stratégie marketing et la relation client.</p>
+    <h2>Notre vision à 5 ans</h2>
+    <p>Dans cinq ans, nous imaginons Koala comme la référence incontournable de la création web accessible en France. Une plateforme avec des milliers d'étudiants vérifiés, des partenariats avec les grandes écoles du numérique, et un réseau de TPE satisfaites dans toutes les régions. Koala, c'est le LinkedIn de la commande de site web — simple, humain, et accessible à tous.</p>
+  </div>
+  <div class="ab-sb">
+    <div class="sq">"Donner sa première chance à un étudiant, c'est aussi construire le web de demain."</div>
+    <div class="ss">
+      <div class="ss-r"><span class="ss-l">Étudiants inscrits</span><span class="ss-v">2 400+</span></div>
+      <div class="ss-r"><span class="ss-l">Projets livrés</span><span class="ss-v">890+</span></div>
+      <div class="ss-r"><span class="ss-l">Satisfaction client</span><span class="ss-v">98%</span></div>
+      <div class="ss-r"><span class="ss-l">TPE cibles en France</span><span class="ss-v">750K</span></div>
+    </div>
+    <div class="tc-ld"><span class="vt">#Innovation</span><span class="vt">#Accessibilité</span><span class="vt">#Talent</span><span class="vt">#France</span><span class="vt">#MadeInFrance</span></div>
+  </div>
+</div>
+<div class="vg">
+  <div class="vc rv"><div class="vi">🤝</div><h3>Confiance</h3><p>Chaque étudiant est vérifié. Chaque projet est suivi. Zéro surprise, zéro arnaque.</p></div>
+  <div class="vc rv"><div class="vi">💚</div><h3>Accessibilité</h3><p>Des prix 3 à 5 fois inférieurs au marché. Le web professionnel pour tous les budgets.</p></div>
+  <div class="vc rv"><div class="vi">⭐</div><h3>Excellence</h3><p>Nous sélectionnons les meilleurs profils et encourageons l'amélioration continue.</p></div>
+  <div class="vc rv"><div class="vi">🌍</div><h3>Communauté</h3><p>Un réseau vivant d'étudiants, d'entreprises et de mentors qui grandissent ensemble.</p></div>
+</div>
+<div style="padding:0 36px 56px">
+  <div class="sec-tag" style="color:var(--sg);margin-bottom:18px">Nos partenaires</div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">🎓 IUT Lyon 1</div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">🎓 ESIEE Paris</div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">🎓 IUT Bordeaux</div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">🚀 Station F Alumni</div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">💡 French Tech Paris</div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:14px 22px;font-size:13px;color:var(--fg3)">🏫 EPITECH Partenaire</div>
+  </div>
+</div>
+</div>
+
+<!-- STUDENTS LIST -->
+<div id="page-students" class="page">
+<div class="ph"><h1>Les talents <em style="color:var(--gr)">qui codent</em> pour vous.</h1><p>Trouvez le profil idéal parmi nos <span class="cnt">216 étudiants disponibles</span></p></div>
+<div class="fb">
+  <div class="fs"><span class="fs-i">🔍</span><input placeholder="Rechercher un étudiant…" oninput="filterStu(this.value)"/></div>
+  <button class="fb-btn act" onclick="setSF(this,'all')">Tous</button>
+  <button class="fb-btn" onclick="setSF(this,'Dev Front')">Dev Front</button>
+  <button class="fb-btn" onclick="setSF(this,'Dev Back')">Dev Back</button>
+  <button class="fb-btn" onclick="setSF(this,'Full Stack')">Full Stack</button>
+  <button class="fb-btn" onclick="setSF(this,'UI/UX')">UI/UX</button>
+  <button class="fb-btn" onclick="setSF(this,'WordPress')">WordPress</button>
+  <button class="fb-btn" onclick="setSF(this,'Mobile')">Mobile</button>
+  <button class="fb-btn" onclick="setSF(this,'Shopify')">Shopify</button>
+</div>
+<div class="sg-g" id="stuGrid"></div>
+</div>
+
+<!-- STUDENT DETAIL -->
+<div id="page-student-detail" class="page">
+<div style="padding:18px 36px 0"><button class="btn-back" onclick="nav('students')">← Retour aux étudiants</button></div>
+<div class="pb"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1400&q=80" alt=""/><div class="pb-o"></div><div class="pb-c"><img class="pb-av" id="dAvatar" src="" alt=""/><div><p class="pb-n" id="dName">Léa Moreau</p><p class="pb-r" id="dRole"></p></div></div></div>
+<div class="pc">
+  <div><div class="pa" id="dArticle"></div>
+    <div style="margin-top:28px"><h2 style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:14px">Portfolio</h2><div id="dPortfolio"></div></div>
+    <div style="margin-top:28px"><h2 style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:14px">Avis clients</h2><div id="dReviews"></div></div>
+    <div style="margin-top:26px;display:flex;gap:11px"><button class="btn-p" onclick="openM('apply')">Lancer un projet →</button><button class="btn-s" onclick="nav('profile-messages')">Envoyer un message</button></div>
+  </div>
+  <div>
+    <div class="ps"><h3>COMPÉTENCES</h3><div id="dSkills"></div></div>
+    <div class="ps"><h3>TARIFS</h3><div id="dTarifs"></div></div>
+    <div class="ps"><h3>INFOS</h3><div style="font-size:13px;color:var(--fg2);line-height:2" id="dInfo"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- COMPANIES LIST -->
+<div id="page-companies" class="page">
+<div class="ph"><h1>Les entreprises qui <em style="color:var(--br)">cherchent</em> votre talent.</h1><p>Parcourez les <span class="cnt">89 demandes actives</span> et postulez à celles qui vous correspondent.</p></div>
+<div class="fb">
+  <div class="fs"><span class="fs-i">🔍</span><input placeholder="Rechercher une demande…" oninput="filterCo(this.value)"/></div>
+  <button class="fb-btn act" onclick="setCF(this,'all')">Toutes</button>
+  <button class="fb-btn" onclick="setCF(this,'Site vitrine')">Site vitrine</button>
+  <button class="fb-btn" onclick="setCF(this,'E-commerce')">E-commerce</button>
+  <button class="fb-btn" onclick="setCF(this,'Application')">Application</button>
+  <button class="fb-btn" onclick="setCF(this,'Refonte')">Refonte</button>
+  <button class="fb-btn" onclick="setCF(this,'Landing page')">Landing page</button>
+</div>
+<div class="co-g" id="coGrid"></div>
+</div>
+
+<!-- COMPANY DETAIL -->
+<div id="page-company-detail" class="page">
+<div style="padding:18px 36px 0"><button class="btn-back" onclick="nav('companies')">← Retour aux demandes</button></div>
+<div class="pb"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&q=80" alt=""/><div class="pb-o"></div><div class="pb-c"><div class="pb-av2" id="cdLogo">🏢</div><div><p class="pb-n" id="cdName"></p><p class="pb-r" id="cdSector"></p></div></div></div>
+<div class="pc">
+  <div><div class="pa" id="cdArticle"></div>
+    <div style="margin-top:28px"><h2 style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:14px">Le projet en détail</h2><div id="cdProject"></div></div>
+    <div style="margin-top:24px;display:flex;gap:11px"><button class="btn-p" onclick="openM('apply')">Postuler à cette mission →</button><button class="btn-s" onclick="nav('profile-messages')">Poser une question</button></div>
+  </div>
+  <div>
+    <div class="ps"><h3>BUDGET &amp; DÉLAI</h3><div id="cdBudget"></div></div>
+    <div class="ps"><h3>TECHNOLOGIES</h3><div id="cdTech"></div></div>
+    <div class="ps"><h3>À PROPOS</h3><div style="font-size:13px;color:var(--fg2);line-height:2" id="cdInfo"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+<div class="co-g2">
+  <div class="ci">
+    <h1>On est là<br><em style="color:var(--gr)">pour vous.</em></h1>
+    <p>Chez Koala, nous croyons que chaque projet mérite une attention personnalisée. Notre équipe est disponible pour répondre à toutes vos questions, qu'il s'agisse de rejoindre la plateforme en tant qu'étudiant, de poster une demande en tant qu'entreprise, ou simplement d'en savoir plus sur notre fonctionnement.</p>
+    <p>Nous sommes disponibles du lundi au vendredi, de 9h à 18h. Notre temps de réponse moyen est de <strong style="color:var(--gr)">moins de 24h</strong>. Chaque message est lu et traité par un membre de l'équipe Koala, jamais par un bot.</p>
+    <div class="ci-inf">
+      <div class="ci-it"><div class="ci-ic">✉️</div><span>hello@koala-platform.fr</span></div>
+      <div class="ci-it"><div class="ci-ic">📍</div><span>Paris, France</span></div>
+      <div class="ci-it"><div class="ci-ic">🕐</div><span>Lun–Ven · 9h–18h</span></div>
+      <div class="ci-it"><div class="ci-ic">⚡</div><span>Réponse sous 24h ouvrées</span></div>
+    </div>
+    <div class="so-r">
+      <a class="so-b" href="#" title="Instagram">📸</a>
+      <a class="so-b" href="#" title="TikTok">🎵</a>
+      <a class="so-b" href="#" title="Twitter">🐦</a>
+      <a class="so-b" href="#" title="LinkedIn">💼</a>
+    </div>
+    <div style="margin-top:32px"><h3 style="font-family:'Playfair Display',serif;font-size:19px;font-weight:700;margin-bottom:14px">Questions fréquentes</h3><div id="faqList"></div></div>
+  </div>
+  <div>
+    <div class="cf">
+      <h3 style="font-family:'Playfair Display',serif;font-size:21px;font-weight:700;margin-bottom:5px">Nous écrire</h3>
+      <p style="font-size:13px;color:var(--fg3);margin-bottom:22px">Réponse garantie sous 24h ouvrées.</p>
+      <div id="cFormWrap">
+        <div class="fg"><div class="fl">Je suis</div><div class="rg"><label class="rl ck" id="rEtu" onclick="selR('rEtu','rEntr')"><input type="radio" name="type" checked/>🎓 Étudiant(e)</label><label class="rl" id="rEntr" onclick="selR('rEntr','rEtu')"><input type="radio" name="type"/>🏢 Entreprise</label></div></div>
+        <div class="fg"><label class="fl">Nom complet</label><input class="fi" placeholder="Ex: Jean Dupont"/></div>
+        <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="vous@email.fr"/></div>
+        <div class="fg"><label class="fl">Téléphone <span style="color:var(--fg3);font-weight:400">(optionnel)</span></label><input class="fi" type="tel" placeholder="+33 6…"/></div>
+        <div class="fg"><label class="fl">Sujet</label><select class="fsel fi"><option>Rejoindre en tant qu'étudiant</option><option>Poster une demande</option><option>Partenariat</option><option>Autre</option></select></div>
+        <div class="fg"><label class="fl">Message</label><textarea class="fta" placeholder="Décrivez votre projet…"></textarea></div>
+        <div class="fg"><label class="cb"><input type="checkbox"/>J'accepte que mes données soient utilisées pour répondre à ma demande (RGPD).</label></div>
+        <button class="btn-p" style="width:100%;justify-content:center" onclick="subForm()">Envoyer le message →</button>
+      </div>
+      <div class="fs-ok" id="fOk"><div class="fs-ok-i">✅</div><h3>Message envoyé !</h3><p style="color:var(--fg2)">Nous vous répondrons dans les prochaines 24h. Merci !</p></div>
+    </div>
+  </div>
+</div>
+</div>
+<!-- PROFILE -->
+<div id="page-profile" class="page">
+<div class="up-l">
+  <div class="u-sb">
+    <div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant · Dev Full Stack</div><div style="display:flex;gap:5px;justify-content:center;margin-top:11px"><span class="sb gn">React</span><span class="sb bn">Node.js</span></div></div>
+    <div id="uNav"><div class="u-ni act">👤 Mon profil</div><div class="u-ni" onclick="nav('profile-settings')">⚙️ Paramètres</div><div class="u-ni" onclick="nav('profile-notifs')">🔔 Notifications</div><div class="u-ni" onclick="nav('profile-projects')">📁 Mes projets</div><div class="u-ni" onclick="nav('profile-messages')">💬 Mes messages</div><div class="u-ni" onclick="nav('profile-favorites')">⭐ Mes favoris</div></div>
+  </div>
+  <div>
+    <div class="pt">Mon profil</div>
+    <div class="st-r"><div class="st-m"><div class="st-mv">7</div><div class="st-ml">Projets réalisés</div></div><div class="st-m"><div class="st-mv">2 100€</div><div class="st-ml">Revenus générés</div></div><div class="st-m"><div class="st-mv">4.9⭐</div><div class="st-ml">Note moyenne</div></div><div class="st-m"><div class="st-mv">3</div><div class="st-ml">En cours</div></div></div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:22px">
+      <h3 style="font-size:14px;font-weight:600;margin-bottom:14px">Informations personnelles</h3>
+      <div class="fg"><label class="fl">Nom complet</label><input class="fi" value="Alexandre Koala"/></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" value="alex@koala-platform.fr"/></div>
+      <div class="fg"><label class="fl">Bio</label><textarea class="fta" style="min-height:75px">Développeur full-stack passionné, étudiant en BUT Informatique à Paris.</textarea></div>
+      <button class="btn-p" style="font-size:13px;padding:10px 22px">Enregistrer</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROFILE SETTINGS -->
+<div id="page-profile-settings" class="page">
+<div class="up-l">
+  <div class="u-sb"><div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant</div></div><div><div class="u-ni" onclick="nav('profile')">👤 Mon profil</div><div class="u-ni act">⚙️ Paramètres</div><div class="u-ni" onclick="nav('profile-notifs')">🔔 Notifications</div><div class="u-ni" onclick="nav('profile-projects')">📁 Mes projets</div><div class="u-ni" onclick="nav('profile-messages')">💬 Mes messages</div><div class="u-ni" onclick="nav('profile-favorites')">⭐ Mes favoris</div></div></div>
+  <div>
+    <div class="pt">Paramètres</div>
+    <div class="set-s op"><div class="set-h" onclick="togSet(this)"><h3>🔐 Compte</h3><span>▲</span></div><div class="set-b"><div class="fg"><label class="fl">Mot de passe actuel</label><input class="fi" type="password" placeholder="••••••••"/></div><div class="fg"><label class="fl">Nouveau mot de passe</label><input class="fi" type="password" placeholder="••••••••"/></div><button class="btn-go">Changer le mot de passe</button></div></div>
+    <div class="set-s"><div class="set-h" onclick="togSet(this)"><h3>🔔 Notifications email</h3><span>▼</span></div><div class="set-b"><div class="tg-w"><span>Nouvelles demandes de projets</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div><div class="tg-w"><span>Messages reçus</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div><div class="tg-w"><span>Newsletter Koala</span><div class="tgl" onclick="this.classList.toggle('on')"></div></div></div></div>
+    <div class="set-s"><div class="set-h" onclick="togSet(this)"><h3>🔒 Confidentialité</h3><span>▼</span></div><div class="set-b"><div class="tg-w"><span>Profil visible publiquement</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div><div class="tg-w"><span>Apparaître dans les résultats</span><div class="tgl on" onclick="this.classList.toggle('on')"></div></div></div></div>
+    <div style="margin-top:14px"><button class="btn-p">Sauvegarder les paramètres</button></div>
+  </div>
+</div>
+</div>
+
+<!-- PROFILE NOTIFS -->
+<div id="page-profile-notifs" class="page">
+<div class="up-l">
+  <div class="u-sb"><div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant</div></div><div><div class="u-ni" onclick="nav('profile')">👤 Mon profil</div><div class="u-ni" onclick="nav('profile-settings')">⚙️ Paramètres</div><div class="u-ni act">🔔 Notifications</div><div class="u-ni" onclick="nav('profile-projects')">📁 Mes projets</div><div class="u-ni" onclick="nav('profile-messages')">💬 Mes messages</div><div class="u-ni" onclick="nav('profile-favorites')">⭐ Mes favoris</div></div></div>
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px"><div class="pt" style="margin:0">Notifications</div><button class="btn-go" style="font-size:12px;padding:6px 13px">Tout marquer lu</button></div>
+    <div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px">
+      <div class="nf-i"><div class="nf-d"></div><div class="nf-ic">💬</div><div class="nf-t"><strong>Fleuriste Dupont</strong> vous a envoyé un message concernant son projet de site vitrine.</div><div class="nf-tm">Il y a 2h</div></div>
+      <div class="nf-i"><div class="nf-d"></div><div class="nf-ic">⭐</div><div class="nf-t"><strong>Boulangerie Martin</strong> a laissé un avis 5 étoiles sur votre profil.</div><div class="nf-tm">Il y a 5h</div></div>
+      <div class="nf-i"><div style="width:7px;flex-shrink:0"></div><div class="nf-ic">🎯</div><div class="nf-t"><strong>Nouvelle demande</strong> correspondant à vos compétences React publiée par une startup parisienne.</div><div class="nf-tm">Hier</div></div>
+      <div class="nf-i"><div style="width:7px;flex-shrink:0"></div><div class="nf-ic">💰</div><div class="nf-t">Paiement de <strong>350€</strong> reçu pour le projet "Site vitrine Resto Le Coin" ✅</div><div class="nf-tm">Il y a 3j</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROFILE PROJECTS -->
+<div id="page-profile-projects" class="page">
+<div class="up-l">
+  <div class="u-sb"><div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant</div></div><div><div class="u-ni" onclick="nav('profile')">👤 Mon profil</div><div class="u-ni" onclick="nav('profile-settings')">⚙️ Paramètres</div><div class="u-ni" onclick="nav('profile-notifs')">🔔 Notifications</div><div class="u-ni act">📁 Mes projets</div><div class="u-ni" onclick="nav('profile-messages')">💬 Mes messages</div><div class="u-ni" onclick="nav('profile-favorites')">⭐ Mes favoris</div></div></div>
+  <div>
+    <div class="pt">Mes projets</div>
+    <div class="kb">
+      <div class="kb-c"><div class="kb-ct">🔄 En cours (3)</div>
+        <div class="kb-k"><h4>Site vitrine — Fleuriste Dupont</h4><p>Deadline : 25 mars 2026</p><div class="pr-b"><div class="pr-f" style="width:65%"></div></div><p style="font-size:10px;color:var(--gr);margin-top:5px">65% terminé</p></div>
+        <div class="kb-k"><h4>E-commerce — Boutique Mode</h4><p>Deadline : 10 avril 2026</p><div class="pr-b"><div class="pr-f" style="width:30%"></div></div><p style="font-size:10px;color:var(--gr);margin-top:5px">30% terminé</p></div>
+        <div class="kb-k"><h4>Landing page — Coach Sportif</h4><p>Deadline : 30 mars 2026</p><div class="pr-b"><div class="pr-f" style="width:90%"></div></div><p style="font-size:10px;color:var(--gr);margin-top:5px">90% terminé</p></div>
+      </div>
+      <div class="kb-c"><div class="kb-ct">✅ Terminés (4)</div>
+        <div class="kb-k"><h4>Site vitrine — Resto Le Coin</h4><p>Livré le 10 mars 2026 · ⭐ 5/5</p></div>
+        <div class="kb-k"><h4>Blog WordPress — Photographe</h4><p>Livré le 28 fév 2026 · ⭐ 4.8/5</p></div>
+        <div class="kb-k"><h4>Site asso sportive</h4><p>Livré le 15 fév 2026 · ⭐ 5/5</p></div>
+      </div>
+      <div class="kb-c"><div class="kb-ct">⏳ En attente (2)</div>
+        <div class="kb-k"><h4>Application mobile — Startup</h4><p>Début prévu : 1 avril 2026</p></div>
+        <div class="kb-k"><h4>Refonte — Artisan Menuisier</h4><p>Devis en cours de validation</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROFILE MESSAGES -->
+<div id="page-profile-messages" class="page">
+<div class="up-l">
+  <div class="u-sb"><div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant</div></div><div><div class="u-ni" onclick="nav('profile')">👤 Mon profil</div><div class="u-ni" onclick="nav('profile-settings')">⚙️ Paramètres</div><div class="u-ni" onclick="nav('profile-notifs')">🔔 Notifications</div><div class="u-ni" onclick="nav('profile-projects')">📁 Mes projets</div><div class="u-ni act">💬 Mes messages</div><div class="u-ni" onclick="nav('profile-favorites')">⭐ Mes favoris</div></div></div>
+  <div>
+    <div class="pt">Mes messages</div>
+    <div class="msg-l">
+      <div class="ml">
+        <div class="mi act"><span class="mi-t">14:32</span><div class="mi-n">Fleuriste Dupont</div><div class="mi-p">Bonjour, avez-vous eu le temps…</div></div>
+        <div class="mi"><span class="mi-t">10:15</span><div class="mi-n">Boulangerie Martin</div><div class="mi-p">Merci pour le livrable !</div></div>
+        <div class="mi"><span class="mi-t">Hier</span><div class="mi-n">Koala Support</div><div class="mi-p">Votre paiement a bien été reçu.</div></div>
+      </div>
+      <div class="mc">
+        <div class="mc-h">💬 Fleuriste Dupont</div>
+        <div class="mc-b">
+          <div class="cb2 th">Bonjour ! Avez-vous eu le temps de regarder mes références de couleurs pour le site ?</div>
+          <div class="cb2 me">Oui ! J'ai regardé ça ce matin. Vos tons pastel s'intègrent très bien avec la maquette commencée.</div>
+          <div class="cb2 th">Super ! Est-ce qu'on pourrait faire un call cette semaine pour voir l'avancement ?</div>
+          <div class="cb2 me">Bien sûr, jeudi 15h ou vendredi 10h, ce qui vous convient ?</div>
+        </div>
+        <div class="mc-f"><input id="chatIn" placeholder="Votre message…" onkeydown="sendMsg(event)"/><button onclick="sendMsg({key:'Enter'})">Envoyer</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PROFILE FAVORITES -->
+<div id="page-profile-favorites" class="page">
+<div class="up-l">
+  <div class="u-sb"><div class="u-c"><img class="u-av" src="https://i.pravatar.cc/150?img=5" alt=""/><div class="u-n">Alexandre Koala</div><div class="u-r">Étudiant</div></div><div><div class="u-ni" onclick="nav('profile')">👤 Mon profil</div><div class="u-ni" onclick="nav('profile-settings')">⚙️ Paramètres</div><div class="u-ni" onclick="nav('profile-notifs')">🔔 Notifications</div><div class="u-ni" onclick="nav('profile-projects')">📁 Mes projets</div><div class="u-ni" onclick="nav('profile-messages')">💬 Mes messages</div><div class="u-ni act">⭐ Mes favoris</div></div></div>
+  <div>
+    <div class="pt">Mes favoris</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:13px" id="favGrid"></div>
+  </div>
+</div>
+</div>
+
+<!-- 404 -->
+<div id="page-404" class="page"><div class="p404"><h1>404</h1><h2>Page introuvable</h2><p>Cette page n'existe pas ou a été déplacée.</p><button class="btn-p" onclick="nav('home')">← Retour à l'accueil</button></div></div>
+</div><!-- /app -->
+<!-- FOOTER -->
+<footer>
+<div class="fg2">
+  <div class="fb2">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:3px">
+      <svg width="26" height="26" viewBox="0 0 38 38"><ellipse cx="19" cy="22" rx="13" ry="11" fill="#7A4C2C"/><ellipse cx="9" cy="12" rx="6" ry="6" fill="#7A4C2C"/><ellipse cx="29" cy="12" rx="6" ry="6" fill="#7A4C2C"/><ellipse cx="9" cy="12" rx="4" ry="4" fill="#B9BA76"/><ellipse cx="29" cy="12" rx="4" ry="4" fill="#B9BA76"/><ellipse cx="19" cy="22" rx="9" ry="7.5" fill="#B9BA76"/><ellipse cx="19" cy="24.5" rx="3.5" ry="2.5" fill="#A56B3C"/></svg>
+      <span style="font-family:'Playfair Display',serif;font-weight:900;font-size:19px">koala</span>
+    </div>
+    <p>La plateforme qui connecte les étudiants du numérique avec les entreprises qui ont besoin d'un site web accessible.</p>
+    <div class="fs2"><a class="so-b" href="#" style="font-size:14px">📸</a><a class="so-b" href="#" style="font-size:14px">🎵</a><a class="so-b" href="#" style="font-size:14px">🐦</a><a class="so-b" href="#" style="font-size:14px">💼</a></div>
+    <div style="margin-top:15px"><p style="font-size:11px;color:var(--fg3);margin-bottom:7px;letter-spacing:.06em;text-transform:uppercase;font-weight:600">Newsletter</p>
+    <div class="fn"><input type="email" placeholder="votre@email.fr"/><button>S'abonner</button></div></div>
+  </div>
+  <div class="fc"><h4>Navigation</h4><span class="fl2" onclick="nav('home')">Accueil</span><span class="fl2" onclick="nav('about')">Notre histoire</span><span class="fl2" onclick="nav('students')">Étudiants</span><span class="fl2" onclick="nav('companies')">Entreprises</span><span class="fl2" onclick="nav('contact')">Contact</span></div>
+  <div class="fc"><h4>Pour les étudiants</h4><span class="fl2" onclick="openM('register')">Créer un profil</span><span class="fl2" onclick="nav('companies')">Voir les demandes</span><span class="fl2">Guide du débutant</span><span class="fl2">FAQ Étudiants</span><span class="fl2">Blog &amp; conseils</span></div>
+  <div class="fc"><h4>Légal</h4><span class="fl2">Mentions légales</span><span class="fl2">CGU</span><span class="fl2">Politique de confidentialité</span><span class="fl2">Cookies</span><span class="fl2">RGPD</span></div>
+</div>
+<div class="fb3"><span>© 2025 Koala Platform · Tous droits réservés · Paris, France</span><span style="font-style:italic;color:var(--gr)">🐨 Made with love by students, for businesses.</span></div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="bk-t" id="bTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- COOKIE BANNER -->
+<div class="ck-b" id="ckB">
+  <span>🍪 Koala utilise des cookies pour améliorer votre expérience. <a href="#" style="color:var(--gr)">En savoir plus</a></span>
+  <button class="btn-go" onclick="document.getElementById('ckB').style.display='none'">Accepter</button>
+  <button class="btn-s" style="font-size:12px;padding:6px 11px" onclick="document.getElementById('ckB').style.display='none'">Refuser</button>
+</div>
+
+<!-- MODALS -->
+<div id="mLogin" style="display:none">
+<div class="mo" onclick="closeMO(event,'mLogin')">
+<div class="mb">
+  <button class="mc2" onclick="closeM('mLogin')">×</button>
+  <h2 class="mt">Bon retour ! 🐨</h2><p class="ms">Connectez-vous à votre compte Koala.</p>
+  <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="vous@email.fr"/></div>
+  <div class="fg"><label class="fl">Mot de passe</label><input class="fi" type="password" placeholder="••••••••"/></div>
+  <div style="text-align:right;margin-bottom:14px"><span style="font-size:12px;color:var(--gr);cursor:pointer">Mot de passe oublié ?</span></div>
+  <button class="btn-p" style="width:100%;justify-content:center;margin-bottom:13px" onclick="closeM('mLogin');nav('profile')">Se connecter →</button>
+  <p style="text-align:center;font-size:13px;color:var(--fg3)">Pas encore de compte ? <span style="color:var(--gr);cursor:pointer" onclick="closeM('mLogin');openM('register')">Créer un compte</span></p>
+</div>
+</div>
+</div>
+
+<div id="mRegister" style="display:none">
+<div class="mo" onclick="closeMO(event,'mRegister')">
+<div class="mb">
+  <button class="mc2" onclick="closeM('mRegister')">×</button>
+  <h2 class="mt">Rejoindre Koala 🐨</h2><p class="ms">Choisissez votre profil pour commencer.</p>
+  <div class="at-s">
+    <div class="at-b act" onclick="selAT(this)"><span class="at-i">🎓</span>Je suis étudiant(e)</div>
+    <div class="at-b" onclick="selAT(this)"><span class="at-i">🏢</span>Je suis une entreprise</div>
+  </div>
+  <div class="fg"><label class="fl">Nom complet</label><input class="fi" placeholder="Prénom Nom"/></div>
+  <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="vous@email.fr"/></div>
+  <div class="fg"><label class="fl">Mot de passe</label><input class="fi" type="password" placeholder="Min. 8 caractères"/></div>
+  <div class="fg"><label class="cb"><input type="checkbox"/>J'accepte les <span style="color:var(--gr)">CGU</span> et la <span style="color:var(--gr)">politique de confidentialité</span></label></div>
+  <button class="btn-p" style="width:100%;justify-content:center" onclick="closeM('mRegister');nav('profile')">Créer mon compte →</button>
+  <p style="text-align:center;font-size:13px;color:var(--fg3);margin-top:13px">Déjà un compte ? <span style="color:var(--gr);cursor:pointer" onclick="closeM('mRegister');openM('login')">Se connecter</span></p>
+</div>
+</div>
+</div>
+
+<div id="mApply" style="display:none">
+<div class="mo" onclick="closeMO(event,'mApply')">
+<div class="mb">
+  <button class="mc2" onclick="closeM('mApply')">×</button>
+  <h2 class="mt">Postuler à la mission</h2><p class="ms">Décrivez votre approche en quelques lignes.</p>
+  <div class="fg"><label class="fl">Votre message de candidature</label><textarea class="fta" placeholder="Bonjour, je suis intéressé(e) par votre projet car…"></textarea></div>
+  <div class="fg"><label class="fl">Délai estimé</label><input class="fi" placeholder="Ex: 2 semaines"/></div>
+  <div class="fg"><label class="fl">Votre tarif proposé</label><input class="fi" placeholder="Ex: 450€"/></div>
+  <button class="btn-p" style="width:100%;justify-content:center" onclick="closeM('mApply');toast('Candidature envoyée ! ✅')">Envoyer ma candidature →</button>
+</div>
+</div>
+</div>
+
+<div id="toastEl" style="position:fixed;bottom:85px;right:22px;background:var(--bg3);border:1px solid var(--gr);border-radius:var(--r2);padding:11px 18px;font-size:13px;z-index:900;opacity:0;transition:all .3s;transform:translateY(9px);pointer-events:none"></div>
+<script>
+// ============ DATA ============
+const STU=[
+{id:1,name:"Léa Moreau",role:"Dev Front-End",img:"https://i.pravatar.cc/150?img=47",rating:4.9,proj:12,skills:["React","CSS","Figma"],price:"À partir de 300€",avail:true,
+bio:"Léa est une développeuse front-end passionnée, étudiante en 3ème année de BUT MMI à Lyon. Spécialisée dans React et Vue.js, elle a déjà livré plus de 12 projets pour des TPE et associations locales via Koala. Son approche mêle rigueur technique et sensibilité design. Passionnée par l'accessibilité web, elle s'assure que ses réalisations respectent les normes WCAG. Disponible en freelance, elle s'engage sur des délais réalistes et communique de façon transparente tout au long du projet.",
+skt:[{n:"React",v:90},{n:"CSS/Sass",v:85},{n:"Figma",v:80},{n:"Vue.js",v:70},{n:"WordPress",v:65}],
+portfolio:[{t:"Site vitrine — Fleuriste Dupont",d:"5 pages avec galerie et formulaire. Livré en 12 jours."},{t:"Blog — Coach Lifestyle",d:"WordPress personnalisé avec système de réservation intégré."},{t:"Landing page — App mobile",d:"Page de lancement avec animations CSS avancées."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Léa a livré exactement ce que je voulais, dans les délais. Communication parfaite !",a:"Marie D. — Fleuriste"},{s:"⭐⭐⭐⭐⭐",t:"Résultat bluffant pour le prix. Je recommande les yeux fermés.",a:"Thomas L. — Coach"},{s:"⭐⭐⭐⭐⭐",t:"Très professionnelle, force de proposition et réactive. Parfait !",a:"Sophie M. — Startup"}],
+tarifs:[{t:"Site one-page",p:"300€"},{t:"Site vitrine 5p",p:"450€"},{t:"E-commerce",p:"700€"},{t:"Landing page",p:"250€"}],
+info:"📍 Lyon · 🎓 BUT MMI · 🕐 Disponible maintenant · 💬 Français / Anglais"},
+
+{id:2,name:"Tom Bernard",role:"Full Stack",img:"https://i.pravatar.cc/150?img=12",rating:4.8,proj:8,skills:["Node.js","React","MongoDB"],price:"À partir de 450€",avail:true,
+bio:"Tom est développeur full-stack, étudiant en Master Informatique à Paris. Maîtrisant l'ensemble de la chaîne technique — de la base de données au frontend — il est capable de livrer des applications web complètes et performantes. Fort de 8 projets réalisés, il se distingue par sa capacité à comprendre rapidement les besoins métier.",
+skt:[{n:"Node.js",v:88},{n:"React",v:82},{n:"MongoDB",v:78},{n:"Express",v:85},{n:"Docker",v:65}],
+portfolio:[{t:"App de réservation — Restaurant",d:"Système complet MERN avec backoffice admin."},{t:"API REST — Startup Fintech",d:"API sécurisée pour app mobile de gestion budgétaire."},{t:"E-commerce — Artisanat",d:"Boutique en ligne complète avec paiement Stripe."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Tom a développé notre API en 3 semaines. Propre, documenté, exactement ce qu'on attendait.",a:"Kevin R. — Startup"},{s:"⭐⭐⭐⭐",t:"Très compétent techniquement. Résultat top.",a:"Julie M. — E-commerce"}],
+tarifs:[{t:"API REST",p:"600€"},{t:"App web complète",p:"900€"},{t:"E-commerce",p:"700€"},{t:"Maintenance",p:"150€/mois"}],
+info:"📍 Paris · 🎓 Master Info · 🕐 Disponible dans 2 semaines · 💬 Français"},
+
+{id:3,name:"Sara Khelif",role:"UI/UX + Dev",img:"https://i.pravatar.cc/150?img=25",rating:5.0,proj:15,skills:["Figma","React","Webflow"],price:"À partir de 350€",avail:true,
+bio:"Sara cumule design et développement avec une rare maîtrise des deux disciplines. Étudiante en école de design à Bordeaux, elle crée des interfaces dont l'esthétique n'a rien à envier aux grandes agences. Ses 15 projets lui ont valu une note parfaite de 5/5 et une clientèle fidèle et enthousiaste.",
+skt:[{n:"Figma",v:95},{n:"React",v:78},{n:"Webflow",v:88},{n:"CSS avancé",v:85},{n:"Framer",v:72}],
+portfolio:[{t:"Refonte UI — Application SaaS",d:"Interface B2B refaite. Taux d'engagement +40%."},{t:"Site premium — Architecte",d:"Portfolio digital haut de gamme avec animations Framer."},{t:"Design system — Startup",d:"Tokens, composants, documentation complète."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Sara est une artiste. Notre site est maintenant la fierté de toute l'équipe !",a:"Pierre L. — SaaS"},{s:"⭐⭐⭐⭐⭐",t:"Design impeccable, livraison rapide, super sympa à travailler. 10/10 !",a:"Amélie D. — Architecte"},{s:"⭐⭐⭐⭐⭐",t:"Le meilleur investissement qu'on ait fait pour notre startup.",a:"Marc T. — CEO"}],
+tarifs:[{t:"Maquette Figma",p:"280€"},{t:"Site Webflow",p:"450€"},{t:"Refonte UI",p:"550€"},{t:"Design System",p:"800€"}],
+info:"📍 Bordeaux · 🎓 Bachelor Design · 🕐 Disponible maintenant · 💬 Français / Arabe"},
+
+{id:4,name:"Axel Durand",role:"Dev Back-End",img:"https://i.pravatar.cc/150?img=33",rating:4.7,proj:6,skills:["PHP","Laravel","MySQL"],price:"À partir de 380€",avail:false,
+bio:"Axel est spécialisé dans le développement back-end avec une expertise forte en PHP et Laravel. Étudiant en BTS SIO, il développe des applications robustes et sécurisées. Sa rigueur et son sens du détail en font un prestataire fiable et apprécié de ses clients.",
+skt:[{n:"PHP/Laravel",v:88},{n:"MySQL",v:82},{n:"API REST",v:78},{n:"Linux",v:70},{n:"Git",v:85}],
+portfolio:[{t:"CRM sur-mesure — PME",d:"CRM Laravel pour PME de 20 salariés."},{t:"API e-commerce multi-boutiques",d:"API multi-tenant pour plateforme de boutiques."},{t:"Module facturation automatique",d:"PDF auto intégré à un ERP existant."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Code propre, bien documenté. Exactement ce qu'on demandait.",a:"David K. — PME"},{s:"⭐⭐⭐⭐",t:"Bon développeur, au final très satisfait.",a:"Nathalie P. — E-commerce"}],
+tarifs:[{t:"Dev back-end",p:"450€"},{t:"API sur-mesure",p:"600€"},{t:"Module WordPress",p:"280€"},{t:"Audit sécurité",p:"200€"}],
+info:"📍 Nantes · 🎓 BTS SIO · 🕐 Disponible dans 3 semaines · 💬 Français"},
+
+{id:5,name:"Camille Petit",role:"Dev WordPress",img:"https://i.pravatar.cc/150?img=20",rating:4.8,proj:20,skills:["WordPress","PHP","WooCommerce"],price:"À partir de 280€",avail:true,
+bio:"Spécialiste WordPress avec 20 projets au compteur, Camille est la reine du CMS. Elle crée des sites rapides, sécurisés et faciles à gérer. Sa clientèle fidèle lui vaut une note de 4.8/5 et des recommandations régulières.",
+skt:[{n:"WordPress",v:95},{n:"WooCommerce",v:88},{n:"PHP",v:72},{n:"Elementor",v:90},{n:"SEO",v:75}],
+portfolio:[{t:"E-commerce WooCommerce — Mode",d:"Boutique 200+ produits, filtres avancés, paiement sécurisé."},{t:"Blog — Nutritionniste",d:"WordPress SEO-friendly avec prise de RDV en ligne."},{t:"Site institutionnel — Association",d:"Multipage avec espace membres privé."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Camille m'a sauvé la mise ! Site livré en 8 jours chrono, parfait.",a:"Léa B. — Mode"},{s:"⭐⭐⭐⭐⭐",t:"20e projet Koala et toujours au top !",a:"Julien M. — Nutritionniste"}],
+tarifs:[{t:"Site WordPress",p:"280€"},{t:"WooCommerce",p:"450€"},{t:"Plugin custom",p:"200€"},{t:"Maintenance",p:"80€/mois"}],
+info:"📍 Toulouse · 🎓 Licence Pro Web · 🕐 Disponible maintenant · 💬 Français"},
+
+{id:6,name:"Enzo Ricci",role:"Dev Mobile",img:"https://i.pravatar.cc/150?img=60",rating:4.6,proj:5,skills:["Flutter","Dart","Firebase"],price:"À partir de 500€",avail:true,
+bio:"Enzo est spécialisé dans le développement d'applications mobiles cross-platform avec Flutter. Étudiant en Master à Marseille, il développe des apps iOS et Android élégantes et performantes. Sa passion : l'expérience utilisateur mobile et les animations fluides.",
+skt:[{n:"Flutter",v:85},{n:"Dart",v:80},{n:"Firebase",v:75},{n:"iOS/Android",v:78},{n:"REST API",v:70}],
+portfolio:[{t:"App fitness — Suivi entraînements",d:"App mobile avec tracking GPS, timer et historique."},{t:"App livraison locale — Startup",d:"Marketplace mobile avec carte temps réel."},{t:"App gestion inventaire",d:"Scan codes-barres et gestion de stock."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Notre app est top, Enzo a été très pro !",a:"Marco D. — Startup"},{s:"⭐⭐⭐⭐",t:"Bonne maîtrise de Flutter, livraison dans les temps.",a:"Chloé L. — TPE"}],
+tarifs:[{t:"App mobile simple",p:"600€"},{t:"App avec auth",p:"900€"},{t:"Marketplace",p:"1200€"},{t:"Maintenance",p:"120€/mois"}],
+info:"📍 Marseille · 🎓 Master Info · 🕐 Disponible maintenant · 💬 Français / Italien"},
+
+{id:7,name:"Inès Fontaine",role:"Shopify Expert",img:"https://i.pravatar.cc/150?img=44",rating:4.9,proj:11,skills:["Shopify","Liquid","CSS"],price:"À partir de 350€",avail:true,
+bio:"Inès est experte Shopify, spécialisée dans la création et l'optimisation de boutiques e-commerce haute performance. Ses 11 projets lui ont valu une note de 4.9/5. Elle maîtrise le langage Liquid sur le bout des doigts et crée des thèmes entièrement sur-mesure.",
+skt:[{n:"Shopify",v:95},{n:"Liquid",v:88},{n:"CSS/Tailwind",v:82},{n:"CRO",v:78},{n:"Analytics",v:70}],
+portfolio:[{t:"Boutique Shopify — Cosmétiques",d:"Thème custom, upsells automatiques, programme fidélité."},{t:"Migration WooCommerce → Shopify",d:"Migration complète avec conservation du SEO."},{t:"Shopify Plus — Mode luxe",d:"Expérience d'achat immersive haut de gamme."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Notre CA a augmenté de 35% après la refonte par Inès. Incroyable !",a:"Amandine L. — Cosmétiques"},{s:"⭐⭐⭐⭐⭐",t:"Migration parfaite, zéro perte de données !",a:"Pascal R. — Mode"}],
+tarifs:[{t:"Boutique Shopify",p:"450€"},{t:"Thème custom",p:"600€"},{t:"Migration",p:"350€"},{t:"Optimisation CRO",p:"300€"}],
+info:"📍 Paris · 🎓 Bachelor E-commerce · 🕐 Dispo dans 1 semaine · 💬 Français / Anglais"},
+
+{id:8,name:"Rayan Nouri",role:"Full Stack JS",img:"https://i.pravatar.cc/150?img=68",rating:4.7,proj:9,skills:["Next.js","TypeScript","Prisma"],price:"À partir de 480€",avail:false,
+bio:"Rayan maîtrise le stack moderne JavaScript avec Next.js, TypeScript et Prisma. Étudiant en école d'ingénieurs, il développe des applications web rapides, typées et scalables. Ses sites obtiennent systématiquement des scores Lighthouse supérieurs à 95.",
+skt:[{n:"Next.js",v:88},{n:"TypeScript",v:82},{n:"Prisma/SQL",v:78},{n:"TailwindCSS",v:90},{n:"Vercel/AWS",v:72}],
+portfolio:[{t:"SaaS de gestion de projet",d:"App complète avec auth, workspaces et collaboration temps réel."},{t:"Site Next.js — Agence créative",d:"Site ultra-rapide ISR, Lighthouse 99/100."},{t:"API GraphQL — Marketplace",d:"API performante avec subscriptions temps réel."}],
+reviews:[{s:"⭐⭐⭐⭐⭐",t:"Code exemplaire, vraiment du niveau pro. Merci Rayan !",a:"Sébastien T. — SaaS"},{s:"⭐⭐⭐⭐",t:"Très bon développeur, projet livré à temps.",a:"Carole V. — Agence"}],
+tarifs:[{t:"Site Next.js",p:"550€"},{t:"SaaS complet",p:"1000€"},{t:"API GraphQL",p:"650€"},{t:"Audit perf.",p:"250€"}],
+info:"📍 Grenoble · 🎓 École ingénieurs · 🕐 Dispo dans 4 semaines · 💬 Français / Anglais / Arabe"}
+];
+
+const COS=[
+{id:1,name:"Fleuriste Dupont",sector:"Commerce / Artisanat",logo:"🌸",logoBg:"rgba(255,182,193,.2)",type:"Site vitrine",budget:"400–550€",delay:"2–3 semaines",desc:"Boutique de fleurs artisanale cherche un site vitrine moderne avec galerie de créations et formulaire de commande.",techs:["WordPress","CSS","Formulaire"],urgent:false,isNew:true,
+article:"La Fleuriste Dupont est une boutique artisanale située en plein cœur de Paris, dans le 11ème arrondissement. Fondée en 2018 par Marie Dupont, elle s'est spécialisée dans les bouquets de mariage, les compositions événementielles et les abonnements floraux pour les entreprises. Avec une clientèle fidèle et une réputation solide dans le quartier, Marie souhaite désormais développer sa visibilité en ligne pour toucher de nouveaux clients et présenter son travail à sa juste valeur. Elle ne dispose pas de site web actuellement et perd régulièrement des clients qui cherchent ses coordonnées sur Google sans la trouver. Koala représente pour elle l'opportunité idéale d'obtenir un site professionnel sans exploser son budget.",
+fonctions:["Galerie de créations","Formulaire de contact/commande","Page About & histoire","Google Maps intégré","Responsive mobile"],
+charte:"Tons doux, rose poudré et blanc, style épuré",
+livrables:["Maquette Figma validée","Site livré hébergé","Formation à la gestion","Documentation"],
+stats:"Fondée en 2018 · Paris 11e · CA annuel ~80K€ · 200+ clients réguliers",
+info:"📍 Paris 11e · Commerce artisanal · 🕐 Début souhaité : ASAP · 💬 Marie Dupont"},
+
+{id:2,name:"Boulangerie Martin",sector:"Restauration / Alimentation",logo:"🥐",logoBg:"rgba(255,200,100,.2)",type:"Site vitrine",budget:"350–500€",delay:"3 semaines",desc:"Boulangerie artisanale familiale souhaite créer son premier site avec menu, horaires et actualités.",techs:["WordPress","SEO local","Google My Business"],urgent:true,isNew:false,
+article:"La Boulangerie Martin est une institution dans son quartier de Bordeaux depuis 1987. Transmise de père en fils, elle est aujourd'hui gérée par Julien Martin, 35 ans, qui souhaite moderniser la présence digitale de l'établissement. La boulangerie est réputée pour ses pains au levain, ses viennoiseries et sa brioche de Noël. Malgré sa notoriété locale, elle n'a aucune présence en ligne et perd des clients qui cherchent ses horaires sur internet. Urgence : plusieurs concurrents ont récemment ouvert avec des sites et une présence Instagram attrayante.",
+fonctions:["Accueil avec slider produits","Menu & spécialités","Horaires & localisation","Page actualités","Formulaire commandes spéciales"],
+charte:"Chaleureux, tons crème et brun, style boulangerie artisanale",
+livrables:["Design validé","Site WordPress livré","Formation autonomie","Fiche Google My Business"],
+stats:"Fondée en 1987 · Bordeaux · Artisanal · 3 employés · 500+ clients réguliers",
+info:"📍 Bordeaux · Alimentaire · 🕐 URGENT · 💬 Julien Martin"},
+
+{id:3,name:"Coach Sportif Pro",sector:"Sport / Bien-être",logo:"💪",logoBg:"rgba(125,164,8,.15)",type:"Landing page",budget:"250–380€",delay:"1–2 semaines",desc:"Coach sportif certifié cherche une landing page moderne pour présenter ses offres et générer des leads.",techs:["HTML/CSS","Formulaire","Analytics"],urgent:false,isNew:true,
+article:"Jordan Lefebvre est coach sportif certifié basé à Lyon, spécialisé dans la remise en forme et la perte de poids. Après 3 ans à travailler uniquement par le bouche-à-oreille, il souhaite professionnaliser sa démarche commerciale avec une présence digitale soignée. Il propose des séances individuelles, des programmes personnalisés et des stages week-end en pleine nature. Sa cible : les actifs de 30-45 ans cherchant un suivi sérieux et des résultats durables.",
+fonctions:["Section hero avec accroche forte","Présentation des offres","Témoignages clients","Formulaire de contact/lead","Bouton prise de RDV"],
+charte:"Moderne, énergique, tons verts et noirs",
+livrables:["Page HTML/CSS","Formulaire fonctionnel","Version mobile","Analytics Google"],
+stats:"3 ans d'expérience · Lyon · 50+ clients actifs · Certification STAPS",
+info:"📍 Lyon · Sport & Bien-être · 🕐 Cette semaine · 💬 Jordan Lefebvre"},
+
+{id:4,name:"Cabinet Vét. Pattes & Co",sector:"Santé animale",logo:"🐾",logoBg:"rgba(165,107,60,.15)",type:"Site vitrine",budget:"500–700€",delay:"4 semaines",desc:"Cabinet vétérinaire en pleine expansion cherche un site complet avec prise de RDV en ligne.",techs:["WordPress","Plugin RDV","Google Maps"],urgent:false,isNew:false,
+article:"Le cabinet vétérinaire Pattes & Co a ouvert ses portes en 2022 à Nantes. Tenu par la Dr. Aurélie Renaud, il accueille chiens, chats et NAC dans un espace chaleureux et moderne. Avec l'expansion rapide de sa clientèle, le cabinet a besoin d'un site professionnel permettant la prise de RDV en ligne, la présentation des services et des tarifs, et un espace actualités pour partager conseils et informations sur la santé animale.",
+fonctions:["Page d'accueil","Équipe & présentation","Services et tarifs","Prise de RDV en ligne","Blog/Actualités","Contact & horaires"],
+charte:"Chaleureux, moderne, tons verts et blancs, rassurant",
+livrables:["Maquette UI validée","Site WordPress","Plugin RDV configuré","Formation équipe"],
+stats:"Ouverte en 2022 · Nantes · 300 clients · 2 vétérinaires",
+info:"📍 Nantes · Santé animale · 🕐 Flexible · 💬 Dr. Aurélie Renaud"},
+
+{id:5,name:"Studio Photo Lumière",sector:"Photographie / Créatif",logo:"📷",logoBg:"rgba(128,127,16,.15)",type:"Portfolio + E-commerce",budget:"600–850€",delay:"3–4 semaines",desc:"Photographe professionnel cherche un portfolio premium avec boutique de tirages en ligne.",techs:["WordPress","WooCommerce","Galerie"],urgent:false,isNew:true,
+article:"Vincent Moreau est photographe professionnel basé à Paris, spécialisé dans la photographie de portrait, de mariage et de reportage corporate. Avec 8 ans de carrière et un portfolio de 500+ shootings, il souhaite se doter d'un site à la hauteur de son talent : élégant, rapide, doté d'une boutique pour vendre ses tirages en ligne et de galeries privées pour ses clients.",
+fonctions:["Portfolio galerie haute résolution","Boutique tirages photo","Galeries privées clients","Blog","Prise de contact/devis","SEO photographe"],
+charte:"Noir et blanc, minimaliste, élégant, focus sur les images",
+livrables:["Design premium validé","Site WooCommerce","Galeries clients","Documentation"],
+stats:"8 ans d'expérience · Paris · 500+ shootings",
+info:"📍 Paris · Créatif · 🕐 Dans 2 semaines · 💬 Vincent Moreau"},
+
+{id:6,name:"Auto-École Liberté",sector:"Formation / Transport",logo:"🚗",logoBg:"rgba(125,164,8,.1)",type:"Refonte site",budget:"450–600€",delay:"3 semaines",desc:"Auto-école veut refondre son vieux site pour y intégrer les réservations d'examens et les avis Google.",techs:["WordPress","Réservation","SEO local"],urgent:true,isNew:false,
+article:"L'Auto-École Liberté est établie depuis 15 ans à Montpellier. Son site actuel, vieux de 8 ans, est lent, non-responsive et fait fuir les clients potentiels. La direction souhaite une refonte complète pour moderniser l'image de l'école, intégrer un système de réservation des créneaux en ligne et valoriser ses avis Google (4.6/5 avec 200+ avis).",
+fonctions:["Nouveau design responsive","Système de réservation créneaux","Page tarifs et forfaits","Avis et témoignages","Blog conseils conduite","Formulaire contact"],
+charte:"Moderne, confiance, tons bleus et verts",
+livrables:["Migration contenu","Nouveau design","Réservation configurée","Formation"],
+stats:"15 ans d'activité · Montpellier · 500 élèves/an · Note Google : 4.6/5",
+info:"📍 Montpellier · Formation · 🕐 URGENT · 💬 Directeur général"}
+];
+
+const FAQS=[
+{q:"Comment fonctionne Koala ?",a:"Koala est une marketplace : les entreprises publient leur besoin, les étudiants postulent, vous choisissez le profil idéal. Le paiement est sécurisé et libéré à la livraison."},
+{q:"Comment sont vérifiés les étudiants ?",a:"Chaque étudiant soumet ses diplômes et un portfolio. Notre équipe vérifie les compétences avant validation. Seuls 60% des candidatures sont acceptées."},
+{q:"Quel est le délai moyen de livraison ?",a:"En moyenne, un site vitrine est livré en 2 à 3 semaines. Les projets complexes peuvent prendre 4 à 6 semaines selon le cahier des charges."},
+{q:"Comment se déroule le paiement ?",a:"Le paiement est sécurisé via notre plateforme. Vous déposez le budget au lancement, libéré à l'étudiant uniquement après votre validation finale du projet."},
+{q:"Que se passe-t-il en cas de problème ?",a:"Notre SAV est disponible 5j/7. Garantie satisfaction : retouches gratuites pendant 30 jours après livraison."}
+];
+
+// ============ NAVIGATION ============
+const PAGES=['home','about','students','companies','contact','profile','profile-settings','profile-notifs','profile-projects','profile-messages','profile-favorites','student-detail','company-detail','404'];
+
+function nav(p){
+  PAGES.forEach(x=>{const el=document.getElementById('page-'+x);if(el)el.classList.remove('act');});
+  document.querySelectorAll('.n-lnk').forEach(l=>l.classList.remove('act'));
+  const tgt=document.getElementById('page-'+p)||document.getElementById('page-404');
+  if(tgt){tgt.classList.add('act');window.scrollTo({top:0,behavior:'smooth'});}
+  const map={about:'about',students:'students',companies:'companies',contact:'contact'};
+  if(map[p]){const lnk=document.querySelector('.n-lnk[data-p="'+map[p]+'"]');if(lnk)lnk.classList.add('act');}
+  window.location.hash=p;
+  closeMn();
+}
+window.addEventListener('hashchange',()=>{const h=window.location.hash.slice(1);if(h&&PAGES.includes(h))nav(h);});
+
+// ============ RENDER STUDENTS ============
+function mkSCard(s,container){
+  const d=document.createElement('div');d.className='sc';
+  d.innerHTML=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><img class="sav" src="${s.img}" alt="" loading="lazy"/><div><div class="sn">${s.name}</div><div class="sr"><span class="sav-d ${s.avail?'gn':'or'}"></span>${s.role}</div></div></div><div style="margin:0 0 10px">${s.skills.map((sk,i)=>`<span class="sb ${['gn','bn','ol'][i%3]}">${sk}</span>`).join('')}</div><div class="sm"><span class="sm-r">⭐ ${s.rating}</span><span class="sm-p">${s.proj} projets</span></div><div class="sp">${s.price}</div><div class="ca"><button class="btn-go" onclick="showSD(${s.id})">Voir le profil →</button><button class="btn-s" style="font-size:12px;padding:8px 13px" onclick="nav('profile-messages')">Message</button></div>`;
+  container.appendChild(d);
+}
+function renderFeat(){const g=document.getElementById('featStudents');if(!g)return;g.innerHTML='';STU.slice(0,4).forEach(s=>mkSCard(s,g));}
+function renderAllS(){const g=document.getElementById('stuGrid');if(!g)return;g.innerHTML='';STU.forEach(s=>mkSCard(s,g));}
+function filterStu(q){const g=document.getElementById('stuGrid');if(!g)return;g.innerHTML='';STU.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())||s.role.toLowerCase().includes(q.toLowerCase())||s.skills.some(sk=>sk.toLowerCase().includes(q.toLowerCase()))).forEach(s=>mkSCard(s,g));}
+function setSF(btn,f){document.querySelectorAll('.fb .fb-btn').forEach(b=>b.classList.remove('act'));btn.classList.add('act');const g=document.getElementById('stuGrid');if(!g)return;g.innerHTML='';(f==='all'?STU:STU.filter(s=>s.role.toLowerCase().includes(f.toLowerCase())||s.skills.some(sk=>sk.toLowerCase().includes(f.toLowerCase())))).forEach(s=>mkSCard(s,g));}
+
+function showSD(id){
+  const s=STU.find(x=>x.id===id);if(!s)return;
+  document.getElementById('dAvatar').src=s.img;
+  document.getElementById('dName').textContent=s.name;
+  document.getElementById('dRole').innerHTML=s.role+' · <span style="color:var(--gr)">'+(s.avail?'● Disponible':'○ Indisponible')+'</span>';
+  document.getElementById('dArticle').innerHTML=`<h2>À propos de ${s.name}</h2><p>${s.bio}</p>`;
+  document.getElementById('dSkills').innerHTML=s.skt.map(sk=>`<div class="skbw"><div class="skbl"><span>${sk.n}</span><span>${sk.v}%</span></div><div class="skbt"><div class="skbf" data-v="${sk.v}"></div></div></div>`).join('');
+  document.getElementById('dPortfolio').innerHTML=s.portfolio.map(p=>`<div class="pi-c"><h4>${p.t}</h4><p>${p.d}</p></div>`).join('');
+  document.getElementById('dReviews').innerHTML=s.reviews.map(r=>`<div class="rv-i"><div class="rv-s">${r.s}</div><div class="rv-t">"${r.t}"</div><div class="rv-a">— ${r.a}</div></div>`).join('');
+  document.getElementById('dTarifs').innerHTML=s.tarifs.map(t=>`<div class="tr-r"><span class="tr-t">${t.t}</span><span class="tr-p">${t.p}</span></div>`).join('');
+  document.getElementById('dInfo').innerHTML=s.info.replace(/·/g,'<br>');
+  nav('student-detail');
+  setTimeout(()=>{document.querySelectorAll('.skbf').forEach(b=>{b.style.width=b.dataset.v+'%';});},400);
+}
+
+// ============ RENDER COMPANIES ============
+function mkCCard(c,container){
+  const d=document.createElement('div');d.className='cc';
+  d.innerHTML=`${c.urgent?'<span class="ub">URGENT</span>':''}${c.isNew&&!c.urgent?'<span class="nb">NOUVEAU</span>':''}<div class="co-lg" style="background:${c.logoBg}">${c.logo}</div><div class="co-n">${c.name}</div><div class="co-s">${c.sector}</div><div class="co-d">${c.desc}</div><div class="co-m"><span class="co-b">💰 ${c.budget}</span><span class="co-dl">⏱ ${c.delay}</span></div><div style="margin-bottom:11px">${c.techs.map(t=>`<span class="sb ol">${t}</span>`).join('')}</div><button class="btn-p" style="width:100%;justify-content:center;font-size:13px;padding:10px" onclick="showCO(${c.id})">Voir la demande →</button>`;
+  container.appendChild(d);
+}
+function renderAllC(){const g=document.getElementById('coGrid');if(!g)return;g.innerHTML='';COS.forEach(c=>mkCCard(c,g));}
+function filterCo(q){const g=document.getElementById('coGrid');if(!g)return;g.innerHTML='';COS.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.sector.toLowerCase().includes(q.toLowerCase())||c.type.toLowerCase().includes(q.toLowerCase())).forEach(c=>mkCCard(c,g));}
+function setCF(btn,f){document.querySelectorAll('.fb .fb-btn').forEach(b=>b.classList.remove('act'));btn.classList.add('act');const g=document.getElementById('coGrid');if(!g)return;g.innerHTML='';(f==='all'?COS:COS.filter(c=>c.type.toLowerCase().includes(f.toLowerCase()))).forEach(c=>mkCCard(c,g));}
+
+function showCO(id){
+  const c=COS.find(x=>x.id===id);if(!c)return;
+  document.getElementById('cdLogo').textContent=c.logo;
+  document.getElementById('cdName').textContent=c.name;
+  document.getElementById('cdSector').textContent=c.sector+' · '+c.type;
+  document.getElementById('cdArticle').innerHTML=`<h2>Présentation</h2><p>${c.article}</p>`;
+  document.getElementById('cdProject').innerHTML=`<div style="background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);padding:18px"><div class="tr-r"><span class="tr-t">Type de site</span><span style="color:var(--fg)">${c.type}</span></div><div class="tr-r"><span class="tr-t">Charte graphique</span><span style="color:var(--fg);font-size:12px">${c.charte}</span></div><div style="padding:9px 0;border-bottom:1px solid var(--bdr)"><span style="font-size:12px;color:var(--fg3)">Fonctionnalités</span><div style="margin-top:7px">${c.fonctions.map(f=>`<div style="font-size:13px;color:var(--fg2);padding:2px 0">✓ ${f}</div>`).join('')}</div></div><div style="padding:9px 0"><span style="font-size:12px;color:var(--fg3)">Livrables</span><div style="margin-top:7px">${c.livrables.map(l=>`<div style="font-size:13px;color:var(--fg2);padding:2px 0">📦 ${l}</div>`).join('')}</div></div></div>`;
+  document.getElementById('cdBudget').innerHTML=`<div class="tr-r"><span class="tr-t">Budget</span><span class="tr-p">${c.budget}</span></div><div class="tr-r"><span class="tr-t">Délai</span><span style="color:var(--fg)">${c.delay}</span></div><div class="tr-r"><span class="tr-t">Urgence</span><span style="color:${c.urgent?'#ef4444':'var(--gr)'}">${c.urgent?'⚠️ Urgent':'Normal'}</span></div>`;
+  document.getElementById('cdTech').innerHTML=c.techs.map(t=>`<span class="sb gn" style="margin:3px">${t}</span>`).join('');
+  document.getElementById('cdInfo').innerHTML=c.info.replace(/·/g,'<br>');
+  nav('company-detail');
+}
+
+// ============ FAQ ============
+function renderFAQ(){
+  const l=document.getElementById('faqList');if(!l)return;
+  l.innerHTML=FAQS.map((f,i)=>`<div class="fq-i" id="fq${i}"><div class="fq-q" onclick="togFQ(${i})">${f.q}<span class="fq-ar">▼</span></div><div class="fq-a">${f.a}</div></div>`).join('');
+}
+function togFQ(i){const el=document.getElementById('fq'+i);if(el)el.classList.toggle('op');}
+
+// ============ FAVORITES ============
+function renderFav(){
+  const g=document.getElementById('favGrid');if(!g)return;g.innerHTML='';
+  STU.slice(0,3).forEach(s=>{const d=document.createElement('div');d.className='sc';d.innerHTML=`<img class="sav" src="${s.img}" alt=""/><div class="sn">${s.name}</div><div class="sr">${s.role}</div><div style="margin:8px 0">${s.skills.map((sk,i)=>`<span class="sb ${['gn','bn','ol'][i%3]}">${sk}</span>`).join('')}</div><div class="sm"><span class="sm-r">⭐ ${s.rating}</span><span class="sm-p">${s.proj} projets</span></div><div class="ca" style="margin-top:11px"><button class="btn-go" onclick="showSD(${s.id})">Voir</button><button class="btn-s" style="font-size:12px;padding:8px 12px" onclick="this.closest('.sc').remove();toast('Retiré des favoris')">⭐</button></div>`;g.appendChild(d);});
+}
+
+// ============ SEARCH ============
+function doSearch(q){
+  const drop=document.getElementById('sDrop');
+  if(!q.trim()){drop.classList.remove('op');return;}
+  const rs=[...STU.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())||s.role.toLowerCase().includes(q.toLowerCase())).slice(0,3).map(s=>({type:'s',label:s.name,sub:s.role,id:s.id})),...COS.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.sector.toLowerCase().includes(q.toLowerCase())).slice(0,2).map(c=>({type:'c',label:c.name,sub:c.sector,id:c.id}))];
+  if(!rs.length){drop.innerHTML='<div class="s-res" style="color:var(--fg3)">Aucun résultat</div>';drop.classList.add('op');return;}
+  drop.innerHTML='';
+  const ss=rs.filter(r=>r.type==='s'),cs=rs.filter(r=>r.type==='c');
+  if(ss.length){drop.innerHTML+=`<div class="s-cat">Étudiants</div>`;ss.forEach(r=>{drop.innerHTML+=`<div class="s-res" onclick="showSD(${r.id});hideSD()">🎓 ${r.label} <span style="color:var(--fg3);font-size:11px;margin-left:auto">${r.sub}</span></div>`;});}
+  if(cs.length){drop.innerHTML+=`<div class="s-cat">Entreprises</div>`;cs.forEach(r=>{drop.innerHTML+=`<div class="s-res" onclick="showCO(${r.id});hideSD()">🏢 ${r.label} <span style="color:var(--fg3);font-size:11px;margin-left:auto">${r.sub}</span></div>`;});}
+  drop.classList.add('op');
+}
+function showSD2(){if(document.getElementById('gSearch').value.trim())document.getElementById('sDrop').classList.add('op');}
+function hideSD(){document.getElementById('sDrop').classList.remove('op');}
+// override showSD for nav search focus
+document.addEventListener('DOMContentLoaded',()=>{const gs=document.getElementById('gSearch');if(gs)gs.addEventListener('focus',showSD2);});
+
+// ============ MENUS & MODALS ============
+function togglePM(){document.getElementById('pMenu').classList.toggle('op');}
+function closeMn(){document.getElementById('pMenu').classList.remove('op');}
+document.addEventListener('click',e=>{if(!e.target.closest('.p-btn-w'))closeMn();if(!e.target.closest('.n-srch'))hideSD();});
+function openM(n){const m=document.getElementById('m'+n.charAt(0).toUpperCase()+n.slice(1));if(m)m.style.display='flex';}
+function closeM(id){const m=document.getElementById(id);if(m)m.style.display='none';}
+function closeMO(e,id){if(e.target===e.currentTarget)closeM(id);}
+function selAT(btn){document.querySelectorAll('.at-b').forEach(b=>b.classList.remove('act'));btn.classList.add('act');}
+function selR(on,off){document.getElementById(on).classList.add('ck');document.getElementById(off).classList.remove('ck');}
+function subForm(){document.getElementById('cFormWrap').style.display='none';document.getElementById('fOk').classList.add('sh');}
+function togSet(h){const s=h.closest('.set-s');s.classList.toggle('op');h.querySelector('span').textContent=s.classList.contains('op')?'▲':'▼';}
+function sendMsg(e){if(e.key!=='Enter')return;const inp=document.getElementById('chatIn');const v=inp.value.trim();if(!v)return;const body=document.querySelector('.mc-b');const b=document.createElement('div');b.className='cb2 me';b.textContent=v;body.appendChild(b);body.scrollTop=body.scrollHeight;inp.value='';}
+function toast(msg){const t=document.getElementById('toastEl');t.textContent=msg;t.style.opacity='1';t.style.transform='translateY(0)';setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(9px)';},3000);}
+
+// ============ SCROLL ============
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc',window.scrollY>38);
+  document.getElementById('bTop').classList.toggle('sh',window.scrollY>380);
+});
+const rvObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vi');});},{threshold:.12});
+function initRv(){document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));}
+
+// Counter
+function animCnt(){document.querySelectorAll('[data-count]').forEach(el=>{const target=parseInt(el.dataset.count),suf=el.dataset.suf||'';let cur=0;const step=target/60;const tmr=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=Math.floor(cur).toLocaleString('fr-FR')+suf;if(cur>=target)clearInterval(tmr);},25);});}
+const sbObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCnt();sbObs.disconnect();}});},{threshold:.3});
+const sbEl=document.querySelector('.stats-band');if(sbEl)sbObs.observe(sbEl);
+
+// Placeholder cycling
+const PHS=["React…","Node.js…","WordPress…","Shopify…","Vue.js…","Flutter…","PHP…","Figma…"];let pi=0;
+setInterval(()=>{pi=(pi+1)%PHS.length;const inp=document.getElementById('hSearch');if(inp)inp.placeholder="Chercher un étudiant en "+PHS[pi];},2200);
+
+// ============ INIT ============
+window.addEventListener('load',()=>{
+  setTimeout(()=>{const ld=document.getElementById('loader');if(ld){ld.style.opacity='0';setTimeout(()=>ld.remove(),500);}},2000);
+  renderFeat();renderAllS();renderAllC();renderFAQ();renderFav();initRv();
+  const h=window.location.hash.slice(1);
+  if(h&&PAGES.includes(h))nav(h);
+});
+</script>
+</body>
+</html>
